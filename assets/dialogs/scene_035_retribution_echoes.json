@@ -1,0 +1,259 @@
+{
+  "id": "scene_035_retribution_echoes",
+  "act": 3,
+  "location": "system_010_final_gateway_ues_retribution",
+  "triggers": [
+    "player_boards_retribution"
+  ],
+  "npcs": [
+    "first_officer_torres",
+    "science_officer_kim",
+    "ship_ai_maya",
+    "navigator_chen"
+  ],
+  "nodes": [
+    {
+      "id": "retribution_bridge",
+      "speaker": "first_officer_torres",
+      "text": "[The bridge of the UES Retribution is silent. Bodies slumped at every station — uniforms torn, sidearms spent. No hull breaches. No boarding scars. The crew killed each other.] Sixty-three crew. All dead. All by friendly fire. What the hell happened on this ship?",
+      "emotional_state": {"crew_fear": 4, "torres_resolve": 3},
+      "choices": [
+        {
+          "id": "c_access_logs",
+          "text": "[Computer Science] \"Kim, pull the captain's logs. I want a timeline.\"",
+          "skill_check": {"type": "computer_science", "difficulty": 15},
+          "next": "logs_outcome"
+        },
+        {
+          "id": "c_secure_ship",
+          "text": "\"Torres, secure the bridge. Chen, watch our six. Nobody moves alone.\"",
+          "next": "secure_bridge"
+        },
+        {
+          "id": "c_loop_aware_entry",
+          "text": "[Previous Loop] \"Don't touch anything. The artifact in the cargo hold is broadcasting. It's already in our heads.\"",
+          "conditions": {"loop_count": ">3"},
+          "next": "loop_aware_warning"
+        },
+        {
+          "id": "c_kethmori_sense",
+          "text": "[Keth'mori Lore] \"This is the Song's work. I've read the Keth'mori accounts — paranoia, betrayal, self-destruction. It matches exactly.\"",
+          "conditions": {"has_flag": "kethmori_lore_discovered"},
+          "next": "kethmori_insight"
+        }
+      ]
+    },
+    {
+      "id": "logs_outcome",
+      "speaker": "science_officer_kim",
+      "text": "[SUCCESS] Captain's final log, timestamp forty-seven days ago: 'The artifact is not inert. It speaks. Not words — feelings. Suspicion. Rage. Yeltsin shot Okonkwo. Chen-Wei barricaded medical. I can feel it pulling at me. If you find this ship, do not open the cargo hold. Destroy it. Destroy all of it.'",
+      "conditions": {"skill_check_result": "success"},
+      "effects": {"set_flag": "retribution_logs_recovered", "inc": {"intel": 2}},
+      "next": "cargo_hold_decision"
+    },
+    {
+      "id": "logs_failed",
+      "speaker": "science_officer_kim",
+      "text": "[FAILURE] The data cores are scrambled. Not corrupted — deliberately wiped. Someone tried to erase the logs before they died. All I recovered is a fragment: 'Don't go to the cargo hold. Don't go to the cargo hold. Don't go to the cargo hold.' Repeating. Hundreds of times.",
+      "conditions": {"skill_check_result": "failure"},
+      "effects": {"inc": {"crew_fear": 2}},
+      "next": "cargo_hold_decision"
+    },
+    {
+      "id": "secure_bridge",
+      "speaker": "navigator_chen",
+      "text": "Bridge is locked down. Captain... the dead. Some of them are holding hands. Like they came back to themselves at the end. Whatever controlled them, it let go before they died. That's almost worse.",
+      "effects": {"inc": {"intel": 1, "crew_fear": 1}},
+      "next": "cargo_hold_decision"
+    },
+    {
+      "id": "loop_aware_warning",
+      "speaker": "ship_ai_maya",
+      "text": "Captain, your biometrics indicate foreknowledge of this vessel's layout. I am noting this for the record. However, your assessment appears correct. I am detecting a low-frequency psychic emission from the lower decks. It has been broadcasting since before we docked.",
+      "effects": {"set_flag": "loop_advantage_retribution", "inc": {"intel": 1}},
+      "next": "cargo_hold_decision"
+    },
+    {
+      "id": "kethmori_insight",
+      "speaker": "science_officer_kim",
+      "text": "The Song of Unmaking. The Keth'mori described it as a weapon that turns consciousness against itself. If there's a physical source on this ship — an artifact generating the frequency — then this is what the Keth'mori archives warned about. The origin point.",
+      "effects": {"set_flag": "song_source_identified", "inc": {"intel": 2}},
+      "next": "cargo_hold_decision"
+    },
+    {
+      "id": "cargo_hold_decision",
+      "speaker": "first_officer_torres",
+      "text": "The cargo hold. Whatever killed this crew is still down there. Every instinct I have says we should scuttle this ship and run. But we didn't come this far to turn back.",
+      "choices": [
+        {
+          "id": "c_lead_team_down",
+          "text": "[Leadership] \"We go together. Nobody breaks formation. Torres, you have permission to stun anyone who acts erratic — including me.\"",
+          "skill_check": {"type": "leadership", "difficulty": 16},
+          "next": "leadership_outcome"
+        },
+        {
+          "id": "c_go_alone",
+          "text": "\"I'm going alone. If it gets in my head, I don't want anyone else in the blast radius.\"",
+          "next": "solo_approach"
+        },
+        {
+          "id": "c_scuttle_ship",
+          "text": "\"Torres is right. Set scuttling charges. We blow this ship and everything on it.\"",
+          "next": "scuttle_decision"
+        }
+      ]
+    },
+    {
+      "id": "leadership_outcome",
+      "speaker": "first_officer_torres",
+      "text": "[SUCCESS] Copy that, Captain. Stun rounds loaded. Kim, stay behind me. Chen, rear guard. We move as one. [The team descends into the lower decks. The lights flicker. The air tastes like copper.]",
+      "conditions": {"skill_check_result": "success"},
+      "effects": {"set_flag": "crew_cohesion_maintained", "inc": {"crew_morale": 2}},
+      "next": "artifact_chamber"
+    },
+    {
+      "id": "leadership_failed",
+      "speaker": "navigator_chen",
+      "text": "[FAILURE] Captain, Kim's hands are shaking. Torres keeps checking his sidearm. I don't think your speech landed. They'll follow you, but they're scared. We all are.",
+      "conditions": {"skill_check_result": "failure"},
+      "effects": {"inc": {"crew_fear": 2}},
+      "next": "artifact_chamber"
+    },
+    {
+      "id": "solo_approach",
+      "speaker": "first_officer_torres",
+      "text": "Negative, Captain. I'm not letting you walk into a psychic kill zone alone. That's not courage, that's suicide. I'm coming with you. Kim and Chen hold the bridge.",
+      "effects": {"inc": {"torres_loyalty": 2}},
+      "next": "artifact_chamber"
+    },
+    {
+      "id": "scuttle_decision",
+      "speaker": "science_officer_kim",
+      "text": "Captain, if we destroy the artifact without understanding it, we lose the only chance we have to understand the Song. Every system the Swarm consumed, every crew that went mad — the answers are in that cargo hold. We can't just blow it up.",
+      "choices": [
+        {
+          "id": "c_kim_right",
+          "text": "\"You're right. We go down. But if I give the order to pull out, we pull out. No arguments.\"",
+          "next": "artifact_chamber"
+        },
+        {
+          "id": "c_override_kim",
+          "text": "\"The Retribution crew thought they could handle it too. Set the charges.\"",
+          "effects": {"set_flag": "artifact_destroyed_unseen"},
+          "next": "end_scuttle"
+        }
+      ]
+    },
+    {
+      "id": "artifact_chamber",
+      "speaker": "ship_ai_maya",
+      "text": "[The cargo hold. Emergency lighting casts everything in red. In the center, bolted to a containment platform, sits an obsidian polyhedron. It pulses with a light that isn't light — a vibration felt behind the eyes. The Song is deafening this close. Not sound. Meaning. It says: they will betray you. They always do.]",
+      "emotional_state": {"crew_fear": 5, "artifact_influence": 10},
+      "choices": [
+        {
+          "id": "c_resist_artifact",
+          "text": "[Willpower] Steel yourself. Reject the Song. \"You're not real. You're a frequency. And I don't tune in.\"",
+          "skill_check": {"type": "willpower", "difficulty": 18},
+          "next": "willpower_outcome"
+        },
+        {
+          "id": "c_understand_artifact",
+          "text": "[Intelligence] Don't fight it — analyze it. Find the pattern. \"Kim, record everything. I'm going to let it in, just enough to map the signal.\"",
+          "skill_check": {"type": "intelligence", "difficulty": 17},
+          "next": "intelligence_outcome"
+        },
+        {
+          "id": "c_watcher_method",
+          "text": "[Watcher Intel] Use the Watcher containment protocols to neutralize the signal.",
+          "conditions": {"has_flag": "watcher_intel"},
+          "effects": {"scaling_effect": {"base": 2, "per_flag": 1, "flags": ["watcher_containment_protocols", "watcher_alliance"]}},
+          "next": "watcher_containment"
+        },
+        {
+          "id": "c_swarm_knowledge",
+          "text": "[Swarm Intel] The Swarm survived this frequency for centuries. Apply what we learned from their biology.",
+          "conditions": {"has_flag": "swarm_intel"},
+          "next": "swarm_method"
+        }
+      ]
+    },
+    {
+      "id": "willpower_outcome",
+      "speaker": "first_officer_torres",
+      "text": "[SUCCESS] [The Song screams. The artifact cracks — a hairline fracture across its surface. The pressure in the room drops. Torres lowers his sidearm; he didn't remember drawing it.] Captain. Whatever you just did... the whispering stopped. I can think again.",
+      "conditions": {"skill_check_result": "success"},
+      "effects": {"set_flag": "final_confrontation", "set_flag_2": "artifact_resisted", "inc": {"crew_morale": 3}},
+      "next": "end_confrontation_success"
+    },
+    {
+      "id": "willpower_failed",
+      "speaker": "first_officer_torres",
+      "text": "[FAILURE] [Torres's eyes go flat.] Captain's compromised. Kim, get back. I've got this. [He raises his weapon — not at the artifact. At you.]",
+      "conditions": {"skill_check_result": "failure"},
+      "effects": {"set_flag": "final_confrontation", "inc": {"crew_fear": 3, "void_corruption": 2}},
+      "next": "end_confrontation_crisis"
+    },
+    {
+      "id": "intelligence_outcome",
+      "speaker": "science_officer_kim",
+      "text": "[SUCCESS] I see it. The Song isn't random — it's a language. A command structure. It was designed, Captain. Engineered. Someone built this artifact to broadcast a specific instruction: consume, expand, destroy trust. The Swarm, the Retribution crew — they were all receiving orders from this thing. And I think I can reverse the polarity of the signal.",
+      "conditions": {"skill_check_result": "success"},
+      "effects": {"set_flag": "final_confrontation", "set_flag_2": "song_understood", "inc": {"intel": 3}},
+      "next": "end_confrontation_success"
+    },
+    {
+      "id": "intelligence_failed",
+      "speaker": "science_officer_kim",
+      "text": "[FAILURE] Captain — Captain, stop. You've been staring at the artifact for four minutes. You're bleeding from your nose. Whatever you're seeing in there, it's not giving you answers. It's rewriting you.",
+      "conditions": {"skill_check_result": "failure"},
+      "effects": {"set_flag": "final_confrontation", "inc": {"void_corruption": 3}},
+      "next": "end_confrontation_crisis"
+    },
+    {
+      "id": "watcher_containment",
+      "speaker": "ship_ai_maya",
+      "text": "Applying Watcher frequency-dampening protocols. The containment field is... holding. The Song is muffled. Not silenced, but reduced to background noise. Captain, the Watchers knew about this artifact. Their entire quarantine network was built to contain signals exactly like this one.",
+      "effects": {"set_flag": "final_confrontation", "set_flag_2": "artifact_contained", "inc": {"intel": 2}},
+      "next": "end_confrontation_success"
+    },
+    {
+      "id": "swarm_method",
+      "speaker": "science_officer_kim",
+      "text": "The Swarm developed biological resistance to the Song over generations — chemical dampeners in their neural pathways. I'm synthesizing an analog from the bio-data we recovered. Crude, but it's cutting the artifact's influence by sixty percent. The Swarm's suffering taught us how to fight back.",
+      "effects": {"set_flag": "final_confrontation", "set_flag_2": "swarm_knowledge_applied", "inc": {"intel": 2}},
+      "next": "end_confrontation_success"
+    },
+    {
+      "id": "end_confrontation_success",
+      "speaker": "first_officer_torres",
+      "text": "The artifact is deep in the ship's hold. We've bought ourselves time, but this thing isn't dead. It's waiting. We go deeper knowing we might not come back the same.",
+      "next": "END",
+      "end_context": {
+        "exploration": "The artifact is deep in the ship's hold. We go in knowing we might not come back.",
+        "combat": "The Song has animated the dead crew. They're coming for us."
+      }
+    },
+    {
+      "id": "end_confrontation_crisis",
+      "speaker": "navigator_chen",
+      "text": "The artifact is deep in the ship's hold and it has its hooks in us. Torres is fighting it but I can see it in his eyes. We push forward or we die here — there's no going back through those corridors. The dead are moving.",
+      "effects": {"inc": {"threat_level": 2}},
+      "next": "END",
+      "end_context": {
+        "exploration": "The artifact is deep in the ship's hold. We go in knowing we might not come back.",
+        "combat": "The Song has animated the dead crew. They're coming for us."
+      }
+    },
+    {
+      "id": "end_scuttle",
+      "speaker": "ship_ai_maya",
+      "text": "Scuttling charges set. The Retribution detonates in a silent bloom of light. Whatever was in that cargo hold is gone. But as the debris clears, your sensors catch a final transmission — the Song, echoing through the gate network. Destroying the source didn't stop the signal. It's already everywhere.",
+      "effects": {"set_flag": "final_confrontation", "set_flag_2": "artifact_destroyed_prematurely"},
+      "next": "END",
+      "end_context": {
+        "exploration": "The Retribution is gone, but the Song persists. The Final Gateway still holds answers.",
+        "combat": "Swarm drones, drawn by the explosion, converge on our position. Weapons hot."
+      }
+    }
+  ]
+}

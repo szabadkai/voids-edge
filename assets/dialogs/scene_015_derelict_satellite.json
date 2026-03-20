@@ -1,0 +1,237 @@
+{
+  "id": "scene_015_derelict_satellite",
+  "act": 3,
+  "location": "system_009_broken_worlds_satellite_debris",
+  "triggers": [
+    "derelict_satellite_found"
+  ],
+  "npcs": [
+    "first_officer_torres",
+    "science_officer_kim",
+    "ship_ai_maya",
+    "navigator_chen"
+  ],
+  "nodes": [
+    {
+      "id": "approach_satellite",
+      "speaker": "first_officer_torres",
+      "text": "[The satellite drifts in a cocoon of pale, fibrous webbing — Swarm biomass, stretched between shattered hull plates like sinew between broken bones.] This whole system is a graveyard. Stay sharp.",
+      "emotional_state": {"crew_tension": 3, "kim_curiosity": 2},
+      "choices": [
+        {
+          "id": "c_scan_webbing",
+          "text": "\"Maya, what are we looking at? Break it down.\"",
+          "next": "maya_scan_report"
+        },
+        {
+          "id": "c_salvage_direct",
+          "text": "[Engineering] \"Torres, get a cutting team on that webbing. We need what's inside.\"",
+          "skill_check": {"type": "engineering", "difficulty": 15},
+          "next": "salvage_outcome"
+        },
+        {
+          "id": "c_loop_knowledge",
+          "text": "[Previous Loop] \"The satellite has pre-collapse navigation data. But the webbing is laced with Swarm nerve-filaments. Cut the wrong strand and they'll know we're here.\"",
+          "conditions": {"loop_count": ">2"},
+          "next": "loop_aware_approach"
+        }
+      ]
+    },
+    {
+      "id": "maya_scan_report",
+      "speaker": "ship_ai_maya",
+      "text": "Pre-collapse comm relay, Federation-era. The Swarm webbing is structural, not predatory — they were anchoring it, not consuming it. The data core is intact. I'm reading faint electromagnetic signatures consistent with archived transmissions. Someone wanted this satellite preserved.",
+      "effects": {"inc": {"intel": 1}},
+      "choices": [
+        {
+          "id": "c_recover_data",
+          "text": "[Computer Science] \"Kim, can you pull the data remotely?\"",
+          "skill_check": {"type": "computer_science", "difficulty": 16},
+          "next": "data_recovery_outcome"
+        },
+        {
+          "id": "c_analyze_webbing",
+          "text": "[Science] \"Kim, forget the data for now. Analyze this webbing. Why would the Swarm preserve anything?\"",
+          "skill_check": {"type": "science", "difficulty": 15},
+          "next": "biology_analysis_outcome"
+        }
+      ]
+    },
+    {
+      "id": "salvage_outcome",
+      "speaker": "first_officer_torres",
+      "text": "[SUCCESS] Cutting team is through. The satellite hull is cracked open. Data core, fuel reserves, and some kind of bio-sample container — all accessible. Clean work, Captain.",
+      "conditions": {"skill_check_result": "success"},
+      "effects": {"set_flag": "satellite_salvaged", "inc": {"fuel": 2}},
+      "next": "kim_discovers_data"
+    },
+    {
+      "id": "salvage_failed",
+      "speaker": "ship_ai_maya",
+      "text": "[FAILURE] The cutting beam severed a nerve-filament. I'm reading a cascade reaction through the webbing — bioelectric pulse, spreading fast. Captain, the Swarm network just registered our position.",
+      "conditions": {"skill_check_result": "failure"},
+      "effects": {"inc": {"threat_level": 1}},
+      "next": "kim_discovers_data"
+    },
+    {
+      "id": "loop_aware_approach",
+      "speaker": "navigator_chen",
+      "text": "Captain... how do you know that? There's nothing in our sensor logs about nerve-filaments.",
+      "effects": {"inc": {"crew_suspicion": 1}},
+      "choices": [
+        {
+          "id": "c_deflect_chen",
+          "text": "[Deception] \"Call it intuition. Just trust me on this.\"",
+          "skill_check": {"type": "deception", "difficulty": 13},
+          "next": "kim_discovers_data"
+        },
+        {
+          "id": "c_honest_chen",
+          "text": "\"I've seen this before. I can't explain it yet. But I need you to follow my lead.\"",
+          "effects": {"set_flag": "loop_hint_chen"},
+          "next": "kim_discovers_data"
+        }
+      ]
+    },
+    {
+      "id": "data_recovery_outcome",
+      "speaker": "science_officer_kim",
+      "text": "[SUCCESS] I'm in. The archive is massive — pre-collapse census data, shipping manifests, military dispatches. And... Captain, there's a xenobiology file. Detailed Swarm physiology. This was a research station. They were studying the Swarm before everything fell apart.",
+      "conditions": {"skill_check_result": "success"},
+      "effects": {"set_flag": "swarm_intel", "inc": {"intel": 2}},
+      "next": "kim_revelation"
+    },
+    {
+      "id": "data_recovery_failed",
+      "speaker": "science_officer_kim",
+      "text": "[FAILURE] The encryption is layered — military-grade, pre-collapse protocols. I can brute-force it but it'll take time we don't have. I pulled what I could. Fragments. Enough to know this station was studying something they were afraid of.",
+      "conditions": {"skill_check_result": "failure"},
+      "effects": {"inc": {"intel": 1}},
+      "next": "kim_revelation"
+    },
+    {
+      "id": "biology_analysis_outcome",
+      "speaker": "science_officer_kim",
+      "text": "[SUCCESS] Captain, this changes everything. The webbing isn't a trap or a nest. It's a memorial. The biostructure contains chemical markers consistent with grief responses in higher-order organisms. The Swarm was mourning this place.",
+      "conditions": {"skill_check_result": "success"},
+      "effects": {"set_flag": "swarm_intel", "inc": {"intel": 2}},
+      "next": "kim_revelation"
+    },
+    {
+      "id": "biology_analysis_failed",
+      "speaker": "science_officer_kim",
+      "text": "[FAILURE] The bio-samples degraded too quickly in our analysis chamber. I'm getting contradictory readings — the cellular structure keeps shifting. But the chemical profile doesn't match any aggressive Swarm behavior I've catalogued. This webbing isn't hostile.",
+      "conditions": {"skill_check_result": "failure"},
+      "effects": {"inc": {"intel": 1}},
+      "next": "kim_revelation"
+    },
+    {
+      "id": "kim_discovers_data",
+      "speaker": "science_officer_kim",
+      "text": "Captain, I'm pulling records from the satellite's core while we have access. There's a xenobiology archive in here. Pre-collapse researchers stationed here were documenting Swarm behavior over decades. The data is... not what I expected.",
+      "effects": {"inc": {"intel": 1}},
+      "next": "kim_revelation"
+    },
+    {
+      "id": "kim_revelation",
+      "speaker": "science_officer_kim",
+      "text": "The Swarm was peaceful. For centuries. Cooperative, even — the pre-collapse colonies had trade agreements with local hive clusters. Then something changed. The records call it a 'signal corruption event.' The hive mind received a transmission that rewrote their collective behavior. They didn't choose aggression. It was forced on them.",
+      "emotional_state": {"kim_horror": 3, "torres_skepticism": 2},
+      "choices": [
+        {
+          "id": "c_what_signal",
+          "text": "\"What signal? Where did it come from?\"",
+          "next": "signal_origin"
+        },
+        {
+          "id": "c_keth_connection",
+          "text": "[Keth'mori Lore] \"The Song of Unmaking. The Keth'mori warned us about this.\"",
+          "conditions": {"has_flag": "kethmori_lore_discovered"},
+          "next": "song_connection"
+        },
+        {
+          "id": "c_watcher_connection",
+          "text": "[Watcher Intel] \"The Watchers mentioned a corrupting frequency. This must be what they meant.\"",
+          "conditions": {"has_flag": "watcher_intel"},
+          "next": "watcher_connection"
+        }
+      ]
+    },
+    {
+      "id": "signal_origin",
+      "speaker": "science_officer_kim",
+      "text": "The researchers traced it to the gate network. A subsonic frequency embedded in the gate's quantum carrier wave. They called it 'the Song.' Every species connected to the gates was exposed. The Swarm's hive mind was just... more vulnerable. Like a radio tuned to exactly the wrong station.",
+      "effects": {"set_flag": "swarm_intel", "inc": {"intel": 1}},
+      "next": "psychic_interference"
+    },
+    {
+      "id": "song_connection",
+      "speaker": "science_officer_kim",
+      "text": "The Song of Unmaking. Yes. The frequency profile matches the Keth'mori descriptions exactly. Captain, if the Song corrupted the Swarm hive mind, it could corrupt any networked consciousness. Including Maya.",
+      "effects": {"set_flag": "swarm_intel", "set_flag_2": "song_confirmed", "inc": {"intel": 2}},
+      "next": "psychic_interference"
+    },
+    {
+      "id": "watcher_connection",
+      "speaker": "science_officer_kim",
+      "text": "The Watchers knew. They quarantined entire systems to contain the corruption, but they couldn't stop the signal at its source. That's why they sealed the gates. Not to keep us out — to keep the Song from spreading further.",
+      "effects": {"set_flag": "swarm_intel", "set_flag_2": "watcher_motive_confirmed", "inc": {"intel": 2}},
+      "next": "psychic_interference"
+    },
+    {
+      "id": "psychic_interference",
+      "speaker": "ship_ai_maya",
+      "text": "Captain, I'm detecting anomalous neural-band interference. The satellite's data core is broadcasting on a frequency that matches Swarm communication channels. It may be a distress beacon — or a lure. Recommend immediate cognitive shielding protocols.",
+      "choices": [
+        {
+          "id": "c_resist_interference",
+          "text": "[Willpower] Focus. Block it out. Finish the mission.",
+          "skill_check": {"type": "willpower", "difficulty": 16},
+          "next": "willpower_outcome"
+        },
+        {
+          "id": "c_evacuate_now",
+          "text": "\"We have what we need. Pull out. Now.\"",
+          "next": "end_evacuation"
+        }
+      ]
+    },
+    {
+      "id": "willpower_outcome",
+      "speaker": "first_officer_torres",
+      "text": "[SUCCESS] Signal's fading. Whatever that was, the Captain held the line. But we've got movement on sensors — Swarm drones, closing fast. That broadcast woke them up.",
+      "conditions": {"skill_check_result": "success"},
+      "effects": {"set_flag": "swarm_intel", "inc": {"crew_morale": 1}},
+      "next": "end_scene_full"
+    },
+    {
+      "id": "willpower_failed",
+      "speaker": "navigator_chen",
+      "text": "[FAILURE] Captain! Captain, can you hear me? You went blank for eleven seconds. Torres had to take the conn. And we've got incoming — the Swarm drones are already in weapons range.",
+      "conditions": {"skill_check_result": "failure"},
+      "effects": {"inc": {"crew_fear": 2, "threat_level": 1}},
+      "next": "end_scene_full"
+    },
+    {
+      "id": "end_evacuation",
+      "speaker": "first_officer_torres",
+      "text": "Smart call. The satellite's signal is drawing Swarm drones. We need to move fast through the wreckage.",
+      "effects": {"set_flag": "swarm_intel"},
+      "next": "END",
+      "end_context": {
+        "exploration": "The satellite's signal is drawing Swarm drones. We need to move fast through the wreckage.",
+        "combat": "Swarm warriors inbound. Weapons hot."
+      }
+    },
+    {
+      "id": "end_scene_full",
+      "speaker": "first_officer_torres",
+      "text": "The satellite's signal is drawing Swarm drones. We need to move fast through the wreckage. All hands, battle stations.",
+      "next": "END",
+      "end_context": {
+        "exploration": "The satellite's signal is drawing Swarm drones. We need to move fast through the wreckage.",
+        "combat": "Swarm warriors inbound. Weapons hot."
+      }
+    }
+  ]
+}

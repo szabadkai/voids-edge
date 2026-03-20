@@ -1,0 +1,13 @@
+{
+  "name": "voids-edge",
+  "version": "0.1.0",
+  "description": "Void's Edge - The Exodus Protocol: A narrative-driven tactical RPG roguelike",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve -l 8080 --no-clipboard",
+    "start": "npx serve -l 8080 --no-clipboard"
+  },
+  "devDependencies": {
+    "serve": "^14.2.6"
+  }
+}

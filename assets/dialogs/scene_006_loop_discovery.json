@@ -1,0 +1,181 @@
+{
+    "id": "scene_006_loop_discovery",
+    "act": 2,
+    "system": "system_006",
+    "location": "loop_nexus",
+    "faction": "NEUTRAL",
+    "threat": 5,
+    "triggers": [
+        "timeline_anomaly_detected"
+    ],
+    "npcs": [
+        "ship_ai_maya",
+        "first_officer_torres",
+        "science_officer_kim"
+    ],
+    "nodes": [
+        {
+            "id": "maya_anomaly_alert",
+            "speaker": "ship_ai_maya",
+            "text": "Captain, I have detected a critical anomaly in my memory core. Log entries exist from dates that have not occurred. They carry your command authorization codes. This is not corruption. The timestamps are internally consistent.",
+            "emotional_state": {"maya_stability": 7, "torres_suspicion": 0},
+            "choices": [
+                {
+                    "id": "c_show_me",
+                    "text": "Show me everything, Maya. Hold nothing back.",
+                    "next": "maya_reveal",
+                    "effects": {"inc": {"maya_trust": 1}}
+                },
+                {
+                    "id": "c_purge",
+                    "text": "[Computer Science] \"That's a security breach. Decrypt those logs and isolate the source.\"",
+                    "skill_check": {"type": "computer_science", "difficulty": 16},
+                    "next": "decrypt_outcome"
+                },
+                {
+                    "id": "c_void_touched",
+                    "text": "[Void Touched] \"I know. The anomaly is the source. We've been here before.\"",
+                    "conditions": {"background": "void_touched"},
+                    "next": "maya_reveal",
+                    "effects": {"inc": {"void_knowledge": 2}}
+                },
+                {
+                    "id": "c_veteran_loop",
+                    "text": "[Loop Veteran] \"Read me the entry from timeline seven. I need to know if it changed.\"",
+                    "conditions": {"loop_count": ">3"},
+                    "next": "maya_veteran_response",
+                    "effects": {"inc": {"maya_awareness": 2}}
+                }
+            ]
+        },
+        {
+            "id": "maya_reveal",
+            "speaker": "ship_ai_maya",
+            "text": "According to these logs, you have found the Prometheus twelve times. Each iteration ended differently. Timeline four — you destroyed it. Timeline seven — you joined them. Timeline eleven — [static] — the files degrade as I access them. The anomaly ahead has a physical structure. Something is generating these loops.",
+            "effects": {"dec": {"maya_stability": 1}},
+            "next": "torres_interruption"
+        },
+        {
+            "id": "decrypt_outcome",
+            "speaker": "ship_ai_maya",
+            "conditions": {"skill_check_result": "success"},
+            "text": "Decryption complete. Twelve iterations of this mission, Captain. Your codes, your decisions, different outcomes each time. The source is the spatial anomaly directly ahead. It is not just distorting space — it is folding time.",
+            "effects": {"inc": {"intel": 2}, "set_flag": "loop_discovery"},
+            "next": "torres_interruption"
+        },
+        {
+            "id": "decrypt_outcome_fail",
+            "speaker": "ship_ai_maya",
+            "conditions": {"skill_check_result": "failure"},
+            "text": "The authorization codes adapt to each decryption attempt. A new subroutine just activated in my core: 'Cyclic_Integrity_Protocol.' I am being locked out of my own memory, Captain.",
+            "effects": {"set": {"maya_partial_lockdown": true}},
+            "next": "torres_interruption"
+        },
+        {
+            "id": "maya_veteran_response",
+            "speaker": "ship_ai_maya",
+            "text": "Timeline seven... you joined the Prometheus crew. Your final log entry reads: 'The Song was always ours.' Captain — in timeline nine, you asked me this same question. The fact that you know is itself logged.",
+            "effects": {"inc": {"void_knowledge": 1}, "set_flag": "loop_discovery"},
+            "next": "torres_interruption"
+        },
+        {
+            "id": "torres_interruption",
+            "speaker": "first_officer_torres",
+            "text": "Captain, you and Maya have been on private channel for four minutes. Bridge crew is getting nervous. What's going on?",
+            "effects": {"inc": {"torres_suspicion": 1}},
+            "choices": [
+                {
+                    "id": "c_tell_truth",
+                    "text": "Torres, sit down. You need to hear this.",
+                    "next": "torres_reaction"
+                },
+                {
+                    "id": "c_lie",
+                    "text": "[Deception] \"Deep-level diagnostic. Sensor calibration issue. Nothing critical.\"",
+                    "skill_check": {"type": "deception", "difficulty": 15},
+                    "next": "lie_outcome"
+                },
+                {
+                    "id": "c_willpower",
+                    "text": "[Willpower] The anomaly is pulling at your mind. Focus. Resist it.",
+                    "skill_check": {"type": "willpower", "difficulty": 18},
+                    "next": "willpower_outcome"
+                }
+            ]
+        },
+        {
+            "id": "torres_reaction",
+            "speaker": "first_officer_torres",
+            "text": "Time loops. Future logs with your codes. Captain... are you fit for command? Either the anomaly has compromised you, or we're in deeper trouble than I thought.",
+            "effects": {"inc": {"torres_suspicion": 3}},
+            "choices": [
+                {
+                    "id": "c_prove_it",
+                    "text": "[Intelligence] \"Look at the data yourself, Torres. Verify it independently. Then tell me I'm compromised.\"",
+                    "skill_check": {"type": "intelligence", "difficulty": 17},
+                    "next": "torres_verify"
+                },
+                {
+                    "id": "c_accept_doubt",
+                    "text": "You're right to question it. But we push forward. That's an order.",
+                    "effects": {"set_flag": "loop_discovery"},
+                    "next": "end_scene"
+                }
+            ]
+        },
+        {
+            "id": "torres_verify",
+            "speaker": "first_officer_torres",
+            "conditions": {"skill_check_result": "success"},
+            "text": "...The timestamps are consistent. The encryption is genuine. God. Alright, Captain. I'm with you. But whatever's at the center — we go in with eyes open.",
+            "effects": {"set_flag": "loop_discovery", "inc": {"torres_loyalty": 1, "crew_morale": 1}},
+            "next": "end_scene"
+        },
+        {
+            "id": "torres_verify_fail",
+            "speaker": "first_officer_torres",
+            "conditions": {"skill_check_result": "failure"},
+            "text": "Data is inconclusive, Captain. I'm logging a formal concern. We proceed, but command judgment may be compromised. On record.",
+            "effects": {"set_flag": "loop_discovery", "inc": {"torres_suspicion": 2}, "dec": {"crew_morale": 1}},
+            "next": "end_scene"
+        },
+        {
+            "id": "lie_outcome",
+            "speaker": "first_officer_torres",
+            "conditions": {"skill_check_result": "success"},
+            "text": "Understood. Kim's requesting permission to scan the anomaly ahead. It has a physical structure — readings unlike anything in our database.",
+            "effects": {"set_flag": "loop_discovery"},
+            "next": "end_scene"
+        },
+        {
+            "id": "lie_outcome_fail",
+            "speaker": "first_officer_torres",
+            "conditions": {"skill_check_result": "failure"},
+            "text": "You're lying, Captain. I've served with you long enough. Maya, put the private channel on bridge speakers. Now.",
+            "effects": {"inc": {"torres_suspicion": 3}},
+            "next": "torres_reaction"
+        },
+        {
+            "id": "willpower_outcome",
+            "speaker": "ship_ai_maya",
+            "conditions": {"skill_check_result": "success"},
+            "text": "Captain, your neural readings stabilized. The anomaly was exerting temporal pull — you resisted it. I can now isolate the signal. The anomaly has a physical structure at its center. Whatever is inside has been observing us since we entered the system.",
+            "effects": {"set_flag": "loop_discovery", "inc": {"willpower_bonus": 1}},
+            "next": "end_scene"
+        },
+        {
+            "id": "willpower_outcome_fail",
+            "speaker": "ship_ai_maya",
+            "conditions": {"skill_check_result": "failure"},
+            "text": "Neural readings spiking. The anomaly's pull is intensifying. Memories from other iterations are flooding in. Torres is calling your name, Captain.",
+            "effects": {"set_flag": "loop_discovery", "set": {"temporal_disorientation": true}},
+            "next": "torres_reaction"
+        },
+        {
+            "id": "end_scene",
+            "speaker": "ship_ai_maya",
+            "text": "The anomaly has a physical structure deep inside. We're going in. Whatever's at the center, it knows we're coming.",
+            "next": "END"
+        }
+    ]
+}

@@ -1,0 +1,247 @@
+{
+    "id": "scene_001_prometheus_discovery",
+    "act": 1,
+    "system": "system_001",
+    "location": "sol_approach",
+    "faction": "HUMAN",
+    "threat_level": 1,
+    "triggers": ["prometheus_scan"],
+    "npcs": ["navigator_chen", "first_officer_torres", "ship_ai_maya"],
+    "nodes": [
+        {
+            "id": "discovery_start",
+            "speaker": "navigator_chen",
+            "text": "Captain. Contact bearing two-seven-zero. Massive hull signature, dead drift. Running it against fleet registry now... match confirmed. It's the UES Prometheus.",
+            "choices": [
+                {
+                    "id": "c_battle_stations",
+                    "text": "Battle stations. All hands.",
+                    "next": "chen_readings",
+                    "effects": {
+                        "set": {"crew_alert": "high"},
+                        "inc": {"crew_fear": 1}
+                    }
+                },
+                {
+                    "id": "c_verify",
+                    "text": "Verify those readings. That ship's been missing twenty years.",
+                    "next": "chen_verified",
+                    "effects": {
+                        "inc": {"intel": 1}
+                    }
+                },
+                {
+                    "id": "c_approach_cautious",
+                    "text": "Set intercept course. Slow approach, passive sensors only.",
+                    "next": "chen_readings",
+                    "effects": {
+                        "set": {"crew_alert": "medium"},
+                        "inc": {"crew_morale": 1}
+                    }
+                }
+            ]
+        },
+        {
+            "id": "chen_verified",
+            "speaker": "navigator_chen",
+            "text": "Triple-checked, Captain. Hull config, registration beacon, engine signature — all match. Beacon's barely transmitting, but it's her.",
+            "next": "chen_readings"
+        },
+        {
+            "id": "chen_readings",
+            "speaker": "navigator_chen",
+            "text": "No active systems. No life signs. Hull's intact — no combat damage, no debris field. She's just... sitting there. Dead but whole. That's wrong, Captain.",
+            "choices": [
+                {
+                    "id": "c_analyze_readings",
+                    "text": "[Intelligence] Analyze the energy signature decay pattern. What killed her systems?",
+                    "skill_check": {"type": "intelligence", "difficulty": 15},
+                    "next": "maya_analysis",
+                    "effects": {
+                        "inc": {"intel": 2}
+                    }
+                },
+                {
+                    "id": "c_boost_scanners",
+                    "text": "[Engineering] Reroute auxiliary power to long-range scanners. I want a full picture.",
+                    "skill_check": {"type": "engineering", "difficulty": 13},
+                    "next": "maya_enhanced_scan",
+                    "effects": {
+                        "inc": {"intel": 1}
+                    }
+                },
+                {
+                    "id": "c_move_in_fast",
+                    "text": "Close the distance. We're boarding her.",
+                    "next": "torres_warning",
+                    "effects": {
+                        "inc": {"torres_suspicion": 1}
+                    }
+                }
+            ]
+        },
+        {
+            "id": "maya_analysis",
+            "speaker": "ship_ai_maya",
+            "text": "Signature decay is non-linear. Systems didn't fail sequentially — they all stopped at once. Simultaneous shutdown across every deck. And Captain: micro-thrusters are firing. Something is keeping her pointed at the gate.",
+            "next": "torres_warning"
+        },
+        {
+            "id": "maya_enhanced_scan",
+            "speaker": "ship_ai_maya",
+            "text": "Enhanced sweep complete. Detecting a narrowband distress packet repeating every eleven seconds from the auxiliary bay. Also: her micro-thrusters are active. She's holding position aimed at the gate. Someone — or something — is still aboard.",
+            "next": "torres_warning"
+        },
+        {
+            "id": "torres_warning",
+            "speaker": "first_officer_torres",
+            "text": "Captain, I have to say it. Salvage protocol requires we notify Earth Command before boarding a flagged vessel. If we go in without reporting, we're off-book.",
+            "choices": [
+                {
+                    "id": "c_report_earth",
+                    "text": "You're right. Send the report. We wait for orders.",
+                    "next": "end_report",
+                    "effects": {
+                        "set_flag": "followed_protocol",
+                        "inc": {"earth_reputation": 2, "torres_trust": 1}
+                    }
+                },
+                {
+                    "id": "c_board_first",
+                    "text": "We report after. I want to know what we're telling them first.",
+                    "next": "board_decision",
+                    "effects": {
+                        "set_flag": "independent_path",
+                        "dec": {"earth_reputation": 1}
+                    }
+                },
+                {
+                    "id": "c_hide_findings",
+                    "text": "[Deception] Send a routine check-in. Omit the Prometheus entirely.",
+                    "skill_check": {"type": "deception", "difficulty": 14},
+                    "next": "board_decision",
+                    "effects": {
+                        "set_flag": "independent_path",
+                        "inc": {"kept_secrets": 1, "lie_stress": 1},
+                        "dec": {"earth_reputation": 2, "torres_trust": 1},
+                        "delayed_effect": {
+                            "turns": 5,
+                            "type": "earth_suspicion"
+                        }
+                    }
+                },
+                {
+                    "id": "c_question_command",
+                    "text": "Torres — do you really think Command doesn't already know she's here?",
+                    "next": "torres_doubt",
+                    "effects": {
+                        "inc": {"conspiracy_awareness": 1, "torres_doubt": 1}
+                    }
+                }
+            ]
+        },
+        {
+            "id": "torres_doubt",
+            "speaker": "first_officer_torres",
+            "text": "...That's a dangerous question, sir. But twenty years and no recovery mission? No search grid published? You might have a point. Your call, Captain.",
+            "choices": [
+                {
+                    "id": "c_doubt_report",
+                    "text": "All the more reason to report. Put it on record.",
+                    "next": "end_report",
+                    "effects": {
+                        "set_flag": "followed_protocol",
+                        "inc": {"earth_reputation": 1, "torres_trust": 1}
+                    }
+                },
+                {
+                    "id": "c_doubt_board",
+                    "text": "We go in quiet. If Command buried this, we need leverage.",
+                    "next": "board_decision",
+                    "effects": {
+                        "set_flag": "independent_path",
+                        "inc": {"independent_path": 1, "torres_trust": 1},
+                        "dec": {"earth_reputation": 2}
+                    }
+                }
+            ]
+        },
+        {
+            "id": "board_decision",
+            "speaker": "navigator_chen",
+            "text": "Docking vectors plotted, Captain. Prometheus auxiliary bay is our best entry point — closest to the distress signal. But I'm reading intermittent power surges near the main corridor. Hostile contacts likely.",
+            "choices": [
+                {
+                    "id": "c_board_careful",
+                    "text": "Containment protocols. Weapons hot, hazmat gear, buddy system. Nobody goes alone.",
+                    "next": "end_board_careful",
+                    "effects": {
+                        "set": {"boarding_approach": "cautious", "contingency_prepped": true}
+                    }
+                },
+                {
+                    "id": "c_board_fast",
+                    "text": "Speed over caution. Full team, straight to the bridge. We grab the flight recorder and get out.",
+                    "next": "end_board_fast",
+                    "effects": {
+                        "set": {"boarding_approach": "aggressive"},
+                        "inc": {"crew_fear": 1}
+                    }
+                },
+                {
+                    "id": "c_board_recon",
+                    "text": "Send a drone first. I want eyes inside before we commit bodies.",
+                    "next": "end_board_recon",
+                    "effects": {
+                        "set": {"boarding_approach": "recon"},
+                        "inc": {"intel": 1}
+                    }
+                }
+            ]
+        },
+        {
+            "id": "end_report",
+            "speaker": "ship_ai_maya",
+            "text": "Report transmitted on tight-beam. Earth Command will have it within minutes. Holding position as ordered. But Captain — that distress signal is still pulsing. Whatever's in there won't wait forever.",
+            "effects": {
+                "set_flag": "prometheus_explored",
+                "set": {"ending": "reported_to_earth"},
+                "inc": {"crew_morale": 1}
+            },
+            "next": "END"
+        },
+        {
+            "id": "end_board_careful",
+            "speaker": "first_officer_torres",
+            "text": "Boarding team kitted and ready. Containment barriers standing by. We'll need to search the area on foot once we're inside — the Prometheus is a big ship and our scanners can't penetrate the inner decks. Stay sharp. Whatever killed a crew of four hundred might still be in there.",
+            "effects": {
+                "set_flag": "prometheus_explored",
+                "set": {"ending": "careful_boarding"},
+                "inc": {"crew_morale": 1}
+            },
+            "next": "END"
+        },
+        {
+            "id": "end_board_fast",
+            "speaker": "first_officer_torres",
+            "text": "Double-time it, people. We're going in hard. The Prometheus interior is a maze — we'll need to sweep deck by deck on foot. Expect resistance. If something's been keeping this ship alive for twenty years, it won't roll out the welcome mat.",
+            "effects": {
+                "set_flag": "prometheus_explored",
+                "set": {"ending": "fast_boarding"},
+                "inc": {"determination": 1}
+            },
+            "next": "END"
+        },
+        {
+            "id": "end_board_recon",
+            "speaker": "ship_ai_maya",
+            "text": "Drone deployed. Feed is... intermittent. Internal layout matches Dreadnought-class specs but corridors are wrong — rearranged. We'll need boots on the ground to map it properly. And Captain: the drone picked up movement on deck seven before we lost signal. Hostile contacts likely.",
+            "effects": {
+                "set_flag": "prometheus_explored",
+                "set": {"ending": "recon_boarding"},
+                "inc": {"intel": 1}
+            },
+            "next": "END"
+        }
+    ]
+}

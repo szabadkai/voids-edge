@@ -1,0 +1,235 @@
+{
+    "id": "scene_002_keth_mori_threshold",
+    "act": 2,
+    "system": "system_002",
+    "location": "keth_mori_threshold",
+    "faction": "KETHMORI",
+    "threat_level": 2,
+    "triggers": ["approach_archive"],
+    "npcs": ["shal_thyss", "first_officer_torres", "ship_ai_maya"],
+    "nodes": [
+        {
+            "id": "threshold_arrival",
+            "speaker": "ship_ai_maya",
+            "text": "Dropping out of gate transit. Captain, we have a structure — massive, crystalline, no known human design. It's broadcasting on frequencies we can't fully decode. Something is aware of us.",
+            "choices": [
+                {
+                    "id": "c_hail",
+                    "text": "Open channels. All frequencies. Let them know we come in peace.",
+                    "next": "shal_greeting",
+                    "effects": {
+                        "inc": {"keth_mori_reputation": 1}
+                    }
+                },
+                {
+                    "id": "c_scan_first",
+                    "text": "Passive scan first. I want to know what we're talking to.",
+                    "next": "maya_scan",
+                    "effects": {
+                        "inc": {"intel": 1}
+                    }
+                },
+                {
+                    "id": "c_weapons_ready",
+                    "text": "Shields up. Weapons on standby. Then hail them.",
+                    "next": "shal_greeting_hostile",
+                    "effects": {
+                        "inc": {"torres_trust": 1},
+                        "dec": {"keth_mori_reputation": 1}
+                    }
+                }
+            ]
+        },
+        {
+            "id": "maya_scan",
+            "speaker": "ship_ai_maya",
+            "text": "The structure is alive, Captain. Crystalline lattice with embedded energy patterns — it's a data archive orders of magnitude beyond anything human. And I'm reading Prometheus transponder echoes in the access logs. They were here.",
+            "next": "shal_greeting"
+        },
+        {
+            "id": "shal_greeting",
+            "speaker": "shal_thyss",
+            "text": "[translated from crystalline harmonics] Human vessel. You follow the path of the lost ones. The Prometheus came seeking answers. They found the Song instead. State what you seek, or withdraw.",
+            "choices": [
+                {
+                    "id": "c_diplomatic",
+                    "text": "[Diplomacy] We seek to understand what happened to our people. We ask permission to access your archive.",
+                    "skill_check": {"type": "diplomacy", "difficulty": 14},
+                    "next": "shal_considers",
+                    "effects": {
+                        "inc": {"shal_thyss_trust": 2, "keth_mori_reputation": 1}
+                    }
+                },
+                {
+                    "id": "c_lore",
+                    "text": "[Lore] I recognize the Threshold sigil. We honor the Keth'mori customs of approach — we carry no weapons of resonance.",
+                    "skill_check": {"type": "lore", "difficulty": 15},
+                    "next": "shal_impressed",
+                    "effects": {
+                        "inc": {"shal_thyss_trust": 3, "keth_mori_reputation": 2}
+                    }
+                },
+                {
+                    "id": "c_demand",
+                    "text": "Our crew is missing. Your archive has answers. We're not leaving without them.",
+                    "next": "shal_warning",
+                    "effects": {
+                        "dec": {"shal_thyss_trust": 1}
+                    }
+                }
+            ]
+        },
+        {
+            "id": "shal_greeting_hostile",
+            "speaker": "shal_thyss",
+            "text": "[translated from crystalline harmonics] You approach armed. The lost ones did the same. It did not save them. Lower your weapons, or the Archive remains sealed and your hull joins the wreckage ring.",
+            "choices": [
+                {
+                    "id": "c_stand_down",
+                    "text": "Torres, stand down weapons. Show of good faith.",
+                    "next": "shal_considers",
+                    "effects": {
+                        "inc": {"shal_thyss_trust": 1},
+                        "dec": {"torres_trust": 1}
+                    }
+                },
+                {
+                    "id": "c_hold_firm",
+                    "text": "Weapons stay hot. But we're here to talk, not fight.",
+                    "next": "shal_warning",
+                    "effects": {
+                        "dec": {"shal_thyss_trust": 1}
+                    }
+                }
+            ]
+        },
+        {
+            "id": "shal_impressed",
+            "speaker": "shal_thyss",
+            "text": "[frequency shifts — surprise] You know the old protocols. Few of your kind bother to learn. The Prometheus crew did not. Perhaps you are different. The Archive will hear your request.",
+            "next": "archive_access_offer"
+        },
+        {
+            "id": "shal_considers",
+            "speaker": "shal_thyss",
+            "text": "Your resonance carries grief, not greed. The Archive has seen both. Very well — you may petition for access. But the Archive protects itself. It will test your mind before it opens.",
+            "next": "archive_access_offer"
+        },
+        {
+            "id": "shal_warning",
+            "speaker": "shal_thyss",
+            "text": "Defiance. The Prometheus captain spoke with the same tone. He entered the Archive by force. He never left. If you insist, the guardians will determine your worthiness. Painfully.",
+            "choices": [
+                {
+                    "id": "c_back_down",
+                    "text": "Point taken. We'll do this your way.",
+                    "next": "archive_access_offer",
+                    "effects": {
+                        "inc": {"shal_thyss_trust": 1}
+                    }
+                },
+                {
+                    "id": "c_force_entry",
+                    "text": "Torres, prep a boarding team. We're going through the guardians.",
+                    "next": "end_combat",
+                    "effects": {
+                        "set": {"keth_mori_hostile": true},
+                        "dec": {"keth_mori_reputation": 5}
+                    }
+                }
+            ]
+        },
+        {
+            "id": "archive_access_offer",
+            "speaker": "shal_thyss",
+            "text": "The Archive demands a bond. It will reach into your mind and read your intent. If your will holds, the records of the Prometheus visit are yours. If it breaks you... you become another echo in the walls. Do you submit?",
+            "choices": [
+                {
+                    "id": "c_submit_willpower",
+                    "text": "[Willpower] Open your probe. I'll hold.",
+                    "skill_check": {"type": "willpower", "difficulty": 16},
+                    "next": "probe_result",
+                    "effects": {
+                        "inc": {"shal_thyss_trust": 2}
+                    }
+                },
+                {
+                    "id": "c_negotiate_terms",
+                    "text": "[Diplomacy] A partial bond. Surface thoughts only. We share what we learned about the Prometheus in exchange.",
+                    "skill_check": {"type": "diplomacy", "difficulty": 15},
+                    "next": "shal_compromise",
+                    "effects": {
+                        "inc": {"shal_thyss_trust": 1, "keth_mori_reputation": 1}
+                    }
+                },
+                {
+                    "id": "c_refuse_probe",
+                    "text": "No mind probes. There has to be another way.",
+                    "next": "shal_alternative",
+                    "effects": {
+                        "dec": {"shal_thyss_trust": 1}
+                    }
+                }
+            ]
+        },
+        {
+            "id": "probe_result",
+            "speaker": "shal_thyss",
+            "text": "[long silence] Your will is... unusual. Scarred but intact. The Archive accepts you. The Prometheus records are unlocked. What you find in the ruins below may disturb you. The archive is deep underground. We will not stop you, but the guardians below answer to older laws than mine.",
+            "effects": {
+                "set_flag": "kethmori_contact",
+                "set": {"archive_access": true}
+            },
+            "next": "end_access_granted"
+        },
+        {
+            "id": "shal_compromise",
+            "speaker": "shal_thyss",
+            "text": "Acceptable. A partial bond is rare but permitted. You will see fragments — enough to follow the Prometheus crew's path. The deeper archives in the ruins below remain sealed until trust is earned. The guardians won't let you pass easily down there.",
+            "effects": {
+                "set_flag": "kethmori_contact",
+                "set": {"archive_access": "partial"}
+            },
+            "next": "end_access_granted"
+        },
+        {
+            "id": "shal_alternative",
+            "speaker": "shal_thyss",
+            "text": "Then the Archive gives nothing freely. But the physical ruins remain. Your kind call it archaeology. The lower chambers hold Prometheus equipment — abandoned when they fled. Search if you dare. The guardians won't let you pass easily.",
+            "effects": {
+                "set_flag": "kethmori_contact",
+                "set": {"archive_access": false}
+            },
+            "next": "end_ruins_only"
+        },
+        {
+            "id": "end_access_granted",
+            "speaker": "first_officer_torres",
+            "text": "Captain, I've mapped the archive entrance. Ruins extend deep underground — we'll need to search through them on foot. Picking up guardian energy signatures on the lower levels. They're not hostile yet, but they're watching every move we make.",
+            "effects": {
+                "set_flag": "kethmori_contact",
+                "inc": {"crew_morale": 1}
+            },
+            "next": "END"
+        },
+        {
+            "id": "end_ruins_only",
+            "speaker": "first_officer_torres",
+            "text": "No archive access, but the ruins are open. Prometheus gear is down there somewhere. We'll need to search through the ruins on foot — it's a labyrinth. And those guardian signatures are getting stronger the deeper we scan. Hostile contacts on the lower levels. Stay frosty.",
+            "effects": {
+                "set_flag": "kethmori_contact"
+            },
+            "next": "END"
+        },
+        {
+            "id": "end_combat",
+            "speaker": "first_officer_torres",
+            "text": "Boarding team assembled. The guardians are mobilizing — crystalline constructs, energy weapons, unknown capability. This won't be clean, Captain.",
+            "effects": {
+                "set_flag": "kethmori_contact",
+                "set": {"keth_mori_hostile": true}
+            },
+            "next": "END"
+        }
+    ]
+}

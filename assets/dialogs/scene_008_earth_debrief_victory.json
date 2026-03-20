@@ -1,0 +1,224 @@
+{
+    "id": "scene_008_earth_debrief_victory",
+    "act": 3,
+    "location": "earth_command",
+    "triggers": [
+        "loop_discovery"
+    ],
+    "npcs": [
+        "earth_commander_holt",
+        "ship_ai_maya",
+        "first_officer_torres"
+    ],
+    "nodes": [
+        {
+            "id": "holt_hail",
+            "speaker": "earth_commander_holt",
+            "text": "UES Meridian, this is Earth Command Actual. We're reading a stabilized gate signature in your wake and the Prometheus transponder code. That ship was declared lost with all hands six years ago. I want a full debrief. Now.",
+            "emotional_state": {"holt_suspicion": 1},
+            "choices": [
+                {
+                    "id": "c_full_honesty",
+                    "text": "Give him everything. The gates, the Song, the Keth'mori — all of it.",
+                    "next": "torres_transmit"
+                },
+                {
+                    "id": "c_maya_scan",
+                    "text": "Maya, run voice analysis. Is Holt actually surprised?",
+                    "next": "maya_reads_holt"
+                },
+                {
+                    "id": "c_hide_findings",
+                    "text": "[Deception] \"Prometheus was a derelict, Commander. Reactor breach. Nothing recoverable.\"",
+                    "skill_check": {"type": "deception", "difficulty": 15},
+                    "next": "deception_success",
+                    "next_on_fail": "deception_fail"
+                },
+                {
+                    "id": "c_confront_direct",
+                    "text": "[Leadership] \"Cut the act, Holt. Prometheus was a black project. You knew exactly what that ship was doing out there.\"",
+                    "skill_check": {"type": "leadership", "difficulty": 17},
+                    "next": "holt_mask_drops",
+                    "next_on_fail": "holt_deflects"
+                }
+            ]
+        },
+        {
+            "id": "torres_transmit",
+            "speaker": "first_officer_torres",
+            "text": "Transmitting full mission log, Commander. The gate network, the Keth'mori archives, the Song of Unmaking. All of it.",
+            "effects": {"set_flag": "full_disclosure"},
+            "next": "holt_receives_truth"
+        },
+        {
+            "id": "holt_receives_truth",
+            "speaker": "earth_commander_holt",
+            "text": "[Long silence.] Captain, I'm classifying this transmission Level Obsidian. Your crew is under gag order effective immediately. Report to Orbital Station Jericho for quarantine and full debriefing. You've done the right thing. Earth Command will take it from here.",
+            "effects": {"inc": {"earth_reputation": 2}},
+            "choices": [
+                {
+                    "id": "c_accept_orders",
+                    "text": "Acknowledged, Commander. Meridian en route to Jericho.",
+                    "next": "end_disclosure"
+                },
+                {
+                    "id": "c_push_back",
+                    "text": "We're not done out here, Holt. The gates are still collapsing.",
+                    "next": "holt_insists"
+                }
+            ]
+        },
+        {
+            "id": "holt_insists",
+            "speaker": "earth_commander_holt",
+            "text": "That's not your problem anymore, Captain. It's ours. I'm transmitting supply depot coordinates as a courtesy. Resupply and return to Earth space. That's an order.",
+            "effects": {"set_flag": "full_disclosure"},
+            "next": "end_disclosure"
+        },
+        {
+            "id": "maya_reads_holt",
+            "speaker": "ship_ai_maya",
+            "text": "Voice stress analysis complete. Commander Holt's surprise response is performed, not genuine. Micro-delays in his speech pattern indicate rehearsed phrasing. He was expecting this report, Captain. He knows about the Prometheus.",
+            "effects": {"inc": {"intel": 1}},
+            "choices": [
+                {
+                    "id": "c_confront_after_scan",
+                    "text": "\"Commander, my AI tells me you already knew the Prometheus wasn't lost. Let's have an honest conversation.\"",
+                    "next": "holt_mask_drops"
+                },
+                {
+                    "id": "c_play_along",
+                    "text": "Keep that to ourselves. Give him a partial report — enough to satisfy, not enough to arm.",
+                    "next": "end_partial"
+                }
+            ]
+        },
+        {
+            "id": "deception_success",
+            "speaker": "earth_commander_holt",
+            "text": "A reactor breach. Convenient. [Pause.] Alright, Captain. File your salvage report through standard channels. But I'll be watching your logs closely. Dismissed.",
+            "effects": {"set_flag": "under_investigation", "dec": {"earth_reputation": 1}},
+            "next": "end_hidden"
+        },
+        {
+            "id": "deception_fail",
+            "speaker": "earth_commander_holt",
+            "text": "Don't insult me, Captain. We're reading exotic particle residue on your hull that matches gate-network energy signatures. You've been inside an active gate. I want the truth, or I'm sending a security detail to take your ship apart bolt by bolt.",
+            "effects": {"inc": {"holt_suspicion": 2}},
+            "choices": [
+                {
+                    "id": "c_come_clean",
+                    "text": "Come clean. Tell him everything.",
+                    "next": "torres_transmit"
+                },
+                {
+                    "id": "c_negotiate",
+                    "text": "[Diplomacy] \"Fine. But this conversation goes both ways. Tell me what you know about the Prometheus first.\"",
+                    "skill_check": {"type": "diplomacy", "difficulty": 16},
+                    "next": "holt_mask_drops",
+                    "next_on_fail": "holt_threatens"
+                }
+            ]
+        },
+        {
+            "id": "holt_mask_drops",
+            "speaker": "earth_commander_holt",
+            "text": "[Secure channel indicator activates.] Fine. The Prometheus was Project Threshold. Objective: weaponize the gate network for strategic advantage. We knew it was dangerous. We sent them anyway. Now tell me what you found, and we can figure out how deep this goes. Together.",
+            "choices": [
+                {
+                    "id": "c_alliance",
+                    "text": "[Diplomacy] \"Alliance. Off the books. You keep Command off our back, we feed you intel from the field.\"",
+                    "skill_check": {"type": "diplomacy", "difficulty": 16},
+                    "next": "alliance_success",
+                    "next_on_fail": "alliance_fail"
+                },
+                {
+                    "id": "c_expose_him",
+                    "text": "\"No deals. You sent people to die. When we get back, this goes public.\"",
+                    "next": "holt_threatens"
+                }
+            ]
+        },
+        {
+            "id": "holt_deflects",
+            "speaker": "earth_commander_holt",
+            "text": "That's a serious accusation, Captain. One I'd advise you to retract before it ends your career. File your report through proper channels. I'm opening an inquiry into the Meridian's unauthorized activities. Earth Command out.",
+            "effects": {"set_flag": "under_investigation", "dec": {"earth_reputation": 2}},
+            "next": "end_investigation"
+        },
+        {
+            "id": "alliance_success",
+            "speaker": "earth_commander_holt",
+            "text": "Smart. You get resupply access, priority clearance, and my protection. I get first look at everything you find. The gates are collapsing, Captain. Neither of us can fix that alone. I'm transmitting depot coordinates now. Use them wisely.",
+            "effects": {"set_flag": "holt_alliance", "inc": {"resources": 5}},
+            "next": "end_alliance"
+        },
+        {
+            "id": "alliance_fail",
+            "speaker": "earth_commander_holt",
+            "text": "You're not in a position to negotiate, Captain. But I like your nerve. I'll hold off the inquiry — for now. Don't make me regret it.",
+            "effects": {"set_flag": "under_investigation"},
+            "next": "end_investigation"
+        },
+        {
+            "id": "holt_threatens",
+            "speaker": "earth_commander_holt",
+            "text": "Then you're a liability. I'm flagging the Meridian for immediate recall and full security audit. Every system you've visited, every contact you've made. You just made this very difficult for yourself, Captain.",
+            "effects": {"set_flag": "under_investigation", "dec": {"earth_reputation": 2}},
+            "next": "end_investigation"
+        },
+        {
+            "id": "end_partial",
+            "speaker": "first_officer_torres",
+            "text": "Partial report transmitted. Holt accepted it, but Torres gives you a look. We both know he's not done digging.",
+            "effects": {"set_flag": "under_investigation", "dec": {"earth_reputation": 1}},
+            "next": "END",
+            "end_context": {
+                "exploration": "Holt's given us coordinates to a supply depot. But it might be a trap.",
+                "combat": "Earth security forces are on high alert."
+            }
+        },
+        {
+            "id": "end_disclosure",
+            "speaker": "ship_ai_maya",
+            "text": "Supply depot coordinates received and logged. Captain, I should note: Jericho Station has a history of extended 'debriefings' for crews who know too much. Recommend we resupply quickly.",
+            "effects": {"set_flag": "full_disclosure"},
+            "next": "END",
+            "end_context": {
+                "exploration": "Holt's given us coordinates to a supply depot. But it might be a trap.",
+                "combat": "Earth security forces are on high alert."
+            }
+        },
+        {
+            "id": "end_hidden",
+            "speaker": "ship_ai_maya",
+            "text": "Holt's inquiry flag is active on our transponder. We'll have limited time before they send someone to verify. I've logged the supply depot coordinates he transmitted — standard protocol, but the timing is suspect.",
+            "next": "END",
+            "end_context": {
+                "exploration": "Holt's given us coordinates to a supply depot. But it might be a trap.",
+                "combat": "Earth security forces are on high alert."
+            }
+        },
+        {
+            "id": "end_alliance",
+            "speaker": "first_officer_torres",
+            "text": "Alliance confirmed, Captain. Holt's depot coordinates are loaded. Torres keeps her voice low. 'For the record, sir — I don't trust him. But we need the supplies.'",
+            "effects": {"set_flag": "holt_alliance"},
+            "next": "END",
+            "end_context": {
+                "exploration": "Holt's given us coordinates to a supply depot. But it might be a trap.",
+                "combat": "Earth security forces are on high alert."
+            }
+        },
+        {
+            "id": "end_investigation",
+            "speaker": "first_officer_torres",
+            "text": "We're flagged, Captain. Security forces will be tracking us. Holt still transmitted standard supply coordinates — could be a genuine courtesy, could be bait.",
+            "next": "END",
+            "end_context": {
+                "exploration": "Holt's given us coordinates to a supply depot. But it might be a trap.",
+                "combat": "Earth security forces are on high alert."
+            }
+        }
+    ]
+}

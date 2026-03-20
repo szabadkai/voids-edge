@@ -1,0 +1,198 @@
+{
+    "id": "scene_005_watchers_blockade",
+    "act": 2,
+    "system": "system_005",
+    "location": "watcher_station",
+    "faction": "WATCHERS",
+    "threat": 4,
+    "triggers": [
+        "approach_watchers_fleet"
+    ],
+    "npcs": [
+        "ship_ai_maya",
+        "first_officer_torres",
+        "navigator_chen",
+        "science_officer_kim"
+    ],
+    "nodes": [
+        {
+            "id": "maya_blockade_detected",
+            "speaker": "ship_ai_maya",
+            "text": "Captain, a void sphere ahead — surrounded by vessels. Ancient hulls, drive signatures slaved to a single consciousness. They are forming a blockade. We are being scanned.",
+            "emotional_state": {"torres_aggression": 2, "chen_anxiety": 2},
+            "choices": [
+                {
+                    "id": "c_hail",
+                    "text": "Hail them. Standard UES greeting.",
+                    "next": "watcher_contact"
+                },
+                {
+                    "id": "c_stealth",
+                    "text": "[Piloting] Chen, find a gap. We go dark and slip through.",
+                    "skill_check": {"type": "piloting", "difficulty": 15},
+                    "next": "stealth_outcome"
+                },
+                {
+                    "id": "c_group_evade",
+                    "text": "[Group Check] All stations — Kim, sensor ghosts. Chen, threading course. Torres, diversionary fire. Go.",
+                    "skill_check": {"type": "group_check", "difficulty": 18},
+                    "next": "group_evade_outcome"
+                },
+                {
+                    "id": "c_meta_gap",
+                    "text": "[Previous Loop] \"Their patrol has a gap every eleven minutes. Chen, wait for it.\"",
+                    "conditions": {"loop_count": ">6"},
+                    "next": "stealth_outcome",
+                    "effects": {"inc": {"maya_awareness": 1}}
+                }
+            ]
+        },
+        {
+            "id": "watcher_contact",
+            "speaker": "ship_ai_maya",
+            "text": "[A thousand voices speak as one] We are the Watchers. The path closes. The Song of Unmaking bleeds from your quarry's wound. Turn back, warm ones.",
+            "choices": [
+                {
+                    "id": "c_negotiate",
+                    "text": "[Diplomacy] \"We're hunting the same threat. The Prometheus caused this. Let us contain it together.\"",
+                    "skill_check": {"type": "diplomacy", "difficulty": 16},
+                    "next": "negotiate_outcome"
+                },
+                {
+                    "id": "c_bluff",
+                    "text": "[Deception+Lore] \"We are pilgrims on the Crimson Path. Our passage is consecrated.\"",
+                    "skill_check": {"type": "deception", "difficulty": 17},
+                    "next": "bluff_outcome"
+                },
+                {
+                    "id": "c_press",
+                    "text": "\"What is the Song of Unmaking? What did the Prometheus do?\"",
+                    "next": "watcher_reveal"
+                },
+                {
+                    "id": "c_force",
+                    "text": "We're done talking. Torres, weapons hot.",
+                    "next": "combat_encounter",
+                    "effects": {"set_flag": "watchers_hostile", "dec": {"watchers_reputation": 5}}
+                }
+            ]
+        },
+        {
+            "id": "watcher_reveal",
+            "speaker": "ship_ai_maya",
+            "text": "[The voices deepen] Your kind sang it into being. The Prometheus cracked the frequency that unmakes matter, thought, time. We sealed this corridor. What do you offer to pass?",
+            "choices": [
+                {
+                    "id": "c_offer_data",
+                    "text": "Gate failure data. Intelligence on the spread. Take it — let us through.",
+                    "conditions": {"counter_gte": {"intel": 3}},
+                    "next": "trade_passage"
+                },
+                {
+                    "id": "c_hack",
+                    "text": "[Engineering] Maya, hack their patrol network while they talk. Find the command node.",
+                    "skill_check": {"type": "engineering", "difficulty": 16},
+                    "next": "hack_outcome",
+                    "fail_next": "bluff_outcome_fail"
+                },
+                {
+                    "id": "c_force_2",
+                    "text": "We're going through. Torres, all batteries.",
+                    "next": "combat_encounter"
+                }
+            ]
+        },
+        {
+            "id": "stealth_outcome",
+            "speaker": "navigator_chen",
+            "conditions": {"skill_check_result": "success"},
+            "text": "Threading the needle. Running dark — all emissions cut. We're through. They never saw us.",
+            "effects": {"set_flag": "watcher_station_accessed", "inc": {"crew_morale": 1}},
+            "next": "end_scene_passage"
+        },
+        {
+            "id": "stealth_outcome_fail",
+            "speaker": "navigator_chen",
+            "conditions": {"skill_check_result": "failure"},
+            "text": "They've spotted us — formation closing. We're boxed in, Captain.",
+            "next": "watcher_contact"
+        },
+        {
+            "id": "negotiate_outcome",
+            "speaker": "ship_ai_maya",
+            "conditions": {"skill_check_result": "success"},
+            "text": "[A long silence] Your resonance carries truth. The corridor opens. Do not linger. Do not sing.",
+            "effects": {"set_flag": "watcher_station_accessed", "inc": {"watchers_reputation": 2}},
+            "next": "end_scene_passage"
+        },
+        {
+            "id": "negotiate_outcome_fail",
+            "speaker": "ship_ai_maya",
+            "conditions": {"skill_check_result": "failure"},
+            "text": "[The voices harden] Your words lack conviction. The corridor remains sealed. Depart, or be silenced.",
+            "next": "watcher_reveal"
+        },
+        {
+            "id": "bluff_outcome",
+            "speaker": "ship_ai_maya",
+            "conditions": {"skill_check_result": "success"},
+            "text": "[Confusion ripples through the fleet] The Crimson Path... an ancient resonance. Pass. Your frequency will be remembered.",
+            "effects": {"set_flag": "watcher_station_accessed", "scaling_effect": {"type": "watcher_suspicion", "scale_factor": 1}},
+            "next": "end_scene_passage"
+        },
+        {
+            "id": "bluff_outcome_fail",
+            "speaker": "ship_ai_maya",
+            "conditions": {"skill_check_result": "failure"},
+            "text": "[The voices turn cold] False resonance. You are not pilgrims. You are the dissonance. Engaging threat protocols.",
+            "effects": {"set_flag": "watchers_hostile"},
+            "next": "combat_encounter"
+        },
+        {
+            "id": "hack_outcome",
+            "speaker": "ship_ai_maya",
+            "conditions": {"skill_check_result": "success"},
+            "text": "Located their command node. Injecting false identification — they register us as patrol. Window is narrow. Moving through.",
+            "effects": {
+                "set_flag": "watcher_station_accessed",
+                "delayed_effect": {"turns": 5, "type": "watcher_retaliation_chance", "probability": 0.3}
+            },
+            "next": "end_scene_passage"
+        },
+        {
+            "id": "trade_passage",
+            "speaker": "ship_ai_maya",
+            "text": "[The voices align] Patterns confirmed. Your data buys a corridor. Pass quickly.",
+            "effects": {"set_flag": "watcher_station_accessed", "dec": {"intel": 2}, "set": {"watchers_debt": true}},
+            "next": "end_scene_passage"
+        },
+        {
+            "id": "group_evade_outcome",
+            "speaker": "first_officer_torres",
+            "conditions": {"skill_check_result": "success"},
+            "text": "Diversionary fire east. Kim's sensor ghosts west. Chen — punching through the gap. We're clear.",
+            "effects": {"set_flag": "watcher_station_accessed", "inc": {"crew_morale": 2}},
+            "next": "end_scene_passage"
+        },
+        {
+            "id": "group_evade_outcome_fail",
+            "speaker": "first_officer_torres",
+            "conditions": {"skill_check_result": "failure"},
+            "text": "They anticipated us. Formation's tightening — no gaps. We talk or fight.",
+            "next": "watcher_contact"
+        },
+        {
+            "id": "combat_encounter",
+            "speaker": "first_officer_torres",
+            "text": "The Watcher fleet turns in unison. No warning shots. A hundred weapons lock. Hostile contacts — all batteries, defensive fire! Watcher drones are patrolling the corridors.",
+            "effects": {"set_flag": "watcher_station_accessed"},
+            "next": "END"
+        },
+        {
+            "id": "end_scene_passage",
+            "speaker": "ship_ai_maya",
+            "text": "We're past the blockade. The station's inner ring is sealed — we'll need to find access from inside. Watcher drones are patrolling the corridors ahead.",
+            "next": "END"
+        }
+    ]
+}

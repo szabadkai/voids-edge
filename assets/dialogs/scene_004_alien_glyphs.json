@@ -1,0 +1,173 @@
+{
+    "id": "scene_004_alien_glyphs",
+    "act": 2,
+    "system": "system_004",
+    "location": "ancient_ruins",
+    "faction": "KETHMORI",
+    "threat": 2,
+    "triggers": [
+        "found_glyphs"
+    ],
+    "npcs": [
+        "science_officer_kim",
+        "first_officer_torres",
+        "ship_ai_maya"
+    ],
+    "nodes": [
+        {
+            "id": "kim_arrival",
+            "speaker": "science_officer_kim",
+            "text": "Captain, these glyphs aren't carvings. They pulse when we approach — subharmonic resonance matching gate energy signatures. And my temporal sensors are spiking. These walls are bleeding chronitons.",
+            "emotional_state": {"kim_excitement": 2, "torres_caution": 1},
+            "choices": [
+                {
+                    "id": "c_analyze",
+                    "text": "[Science] \"Run a full temporal analysis. I want numbers, not guesses.\"",
+                    "skill_check": {"type": "science", "difficulty": 14},
+                    "next": "kim_temporal_analysis"
+                },
+                {
+                    "id": "c_torres_assess",
+                    "text": "Torres, structural assessment. How stable is this place?",
+                    "next": "torres_warning"
+                },
+                {
+                    "id": "c_meta_circuit",
+                    "text": "[Shared Memory] \"It's not a language, Kim. It's a circuit diagram for the gate network.\"",
+                    "conditions": {"loop_count": ">4"},
+                    "next": "kim_meta_response",
+                    "effects": {"inc": {"maya_awareness": 1}}
+                }
+            ]
+        },
+        {
+            "id": "kim_temporal_analysis",
+            "speaker": "science_officer_kim",
+            "text": "Confirmed — chroniton density is off the charts. These glyphs are recording and transmitting simultaneously. It's a circuit diagram, Captain. A schematic for the entire gate network. We could decipher it for intel, or try to activate the circuit directly.",
+            "effects": {"inc": {"intel": 1}},
+            "next": "main_choice"
+        },
+        {
+            "id": "torres_warning",
+            "speaker": "first_officer_torres",
+            "text": "Load-bearing walls are fractured throughout. Seismic monitors show micro-tremors every forty seconds. This place wants to come down, Captain. Whatever we do, we do it fast.",
+            "effects": {"inc": {"torres_caution": 1}},
+            "next": "main_choice"
+        },
+        {
+            "id": "kim_meta_response",
+            "speaker": "science_officer_kim",
+            "text": "A circuit — yes. The polarity inversions, the recursive nodes... you're right. If we apply a positive charge to the primary glyph, we can download the full network schematic directly.",
+            "effects": {"inc": {"kim_loyalty": 2}, "set": {"glyph_data_downloaded": true, "ancient_ruins_explored": true}},
+            "next": "end_scene_meta"
+        },
+        {
+            "id": "main_choice",
+            "speaker": "science_officer_kim",
+            "text": "The glyph cycle is accelerating. We have a window to interface with them. I can try to decipher the patterns for intelligence, or we route power through the primary node and activate the whole circuit. Or we pull back before this place shakes apart.",
+            "choices": [
+                {
+                    "id": "c_decipher",
+                    "text": "[Intelligence+Lore] \"Decipher the patterns. I want to know what this network looks like.\"",
+                    "skill_check": {"type": "intelligence", "difficulty": 16},
+                    "next": "decipher_success"
+                },
+                {
+                    "id": "c_activate",
+                    "text": "[Engineering] \"Route power to the primary node. Activate the circuit.\"",
+                    "skill_check": {"type": "engineering", "difficulty": 15},
+                    "next": "activate_success"
+                },
+                {
+                    "id": "c_withdraw",
+                    "text": "Torres is right. We pull back, document what we can from a safe distance.",
+                    "next": "end_scene_withdraw"
+                }
+            ]
+        },
+        {
+            "id": "decipher_success",
+            "speaker": "science_officer_kim",
+            "conditions": {"skill_check_result": "success"},
+            "text": "It's a stellar map projected fifty thousand years forward. Stable gates, thriving systems — this isn't a warning, Captain. It's a blueprint. Someone built this network on purpose, and it's supposed to work.",
+            "effects": {
+                "inc": {"intel": 2, "crew_morale": 1},
+                "set_flag": "ancient_ruins_explored",
+                "set": {"lore_unlocked": "future_gate_blueprint"}
+            },
+            "next": "end_scene_decipher"
+        },
+        {
+            "id": "decipher_fail",
+            "speaker": "science_officer_kim",
+            "conditions": {"skill_check_result": "failure"},
+            "text": "The patterns are recursive — every translation loops back on itself. I need more data on the gate network to crack this. But I've catalogued enough to study later.",
+            "effects": {
+                "set_flag": "ancient_ruins_explored",
+                "set": {"opportunity_missed": "glyph_decipher"}
+            },
+            "next": "end_scene_partial"
+        },
+        {
+            "id": "activate_success",
+            "speaker": "ship_ai_maya",
+            "conditions": {"skill_check_result": "success"},
+            "text": "Captain, the glyphs have stabilized into a single coherent pattern. I am detecting a new wormhole aperture forming outside the ruins. Destination unknown, but the spatial geometry suggests a shortcut through two systems.",
+            "effects": {
+                "set_flag": "ancient_ruins_explored",
+                "set": {"shortcut_unlocked": "glyph_wormhole"}
+            },
+            "next": "end_scene_activate"
+        },
+        {
+            "id": "activate_fail",
+            "speaker": "first_officer_torres",
+            "conditions": {"skill_check_result": "failure"},
+            "text": "The glyphs are overloading! Ceiling's coming down — everyone move! Now!",
+            "effects": {
+                "set_flag": "ancient_ruins_explored",
+                "inc": {"crew_injury": 1},
+                "delayed_effect": {"turns": 3, "type": "ship_system_glitch", "system": "navigation"}
+            },
+            "next": "end_scene_collapse"
+        },
+        {
+            "id": "end_scene_meta",
+            "speaker": "ship_ai_maya",
+            "text": "Full network schematic downloaded. The deeper chambers are unexplored. Kim wants to investigate further, but sensors show movement detected in the lower levels. Hostile contacts possible.",
+            "effects": {"set_flag": "ancient_ruins_explored", "inc": {"intel": 3, "void_knowledge": 2}},
+            "next": "END"
+        },
+        {
+            "id": "end_scene_decipher",
+            "speaker": "first_officer_torres",
+            "text": "Good intel, but we've barely scratched the surface. The deeper chambers are unexplored — Kim wants to push further. And Torres reports movement detected in the lower levels.",
+            "next": "END"
+        },
+        {
+            "id": "end_scene_activate",
+            "speaker": "science_officer_kim",
+            "text": "The shortcut is stable for now, but the deeper chambers are unexplored. I'm reading energy signatures below us — and movement. Something down there knows we turned the lights on.",
+            "next": "END"
+        },
+        {
+            "id": "end_scene_collapse",
+            "speaker": "ship_ai_maya",
+            "text": "Structural collapse contained to the upper chamber. The deeper chambers are still intact — Kim wants to investigate further. Movement detected in the lower levels. Recommend caution.",
+            "next": "END"
+        },
+        {
+            "id": "end_scene_withdraw",
+            "speaker": "science_officer_kim",
+            "text": "Documented what we could from outside. The deeper chambers are unexplored, and there's movement in the lower levels. We'll need to come back prepared.",
+            "effects": {"set_flag": "ancient_ruins_explored"},
+            "next": "END"
+        },
+        {
+            "id": "end_scene_partial",
+            "speaker": "first_officer_torres",
+            "text": "Not a total loss. The deeper chambers are still unexplored — Kim wants another crack at it. Movement detected in the lower levels. We should be ready for hostile contacts.",
+            "next": "END"
+        }
+    ]
+}

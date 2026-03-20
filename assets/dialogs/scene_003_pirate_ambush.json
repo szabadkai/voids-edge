@@ -1,0 +1,279 @@
+{
+    "id": "scene_003_pirate_ambush",
+    "act": 2,
+    "system": "system_003",
+    "location": "pirate_sector",
+    "faction": "FREE_COLONIES",
+    "threat_level": 3,
+    "triggers": ["pirate_ambush"],
+    "npcs": ["first_officer_torres", "pirate_captain_raza", "ship_ai_maya", "navigator_chen"],
+    "nodes": [
+        {
+            "id": "ambush_start",
+            "speaker": "first_officer_torres",
+            "text": "Multiple contacts! Emerging from the debris field — six, no, eight vessels. Crimson Cutthroats engine signatures. They've been waiting for us, Captain. Weapons are hot.",
+            "choices": [
+                {
+                    "id": "c_open_fire",
+                    "text": "Return fire. All batteries.",
+                    "next": "end_combat_direct",
+                    "effects": {
+                        "dec": {"pirate_reputation": 3},
+                        "inc": {"warrior_path": 1}
+                    }
+                },
+                {
+                    "id": "c_hail_them",
+                    "text": "Hold fire. Open a channel.",
+                    "next": "raza_hail",
+                    "effects": {
+                        "inc": {"diplomatic_path": 1}
+                    }
+                },
+                {
+                    "id": "c_evasive",
+                    "text": "Chen, evasive pattern. Buy me time to think.",
+                    "next": "chen_evasive",
+                    "effects": {
+                        "inc": {"intel": 1}
+                    }
+                }
+            ]
+        },
+        {
+            "id": "chen_evasive",
+            "speaker": "navigator_chen",
+            "text": "Evasive pattern delta, aye. They're not pursuing aggressively — herding us, more like. They want to talk, Captain. Or they want us in a kill box. Hard to tell the difference out here.",
+            "choices": [
+                {
+                    "id": "c_chen_hail",
+                    "text": "Fine. Open the channel. Let's hear it.",
+                    "next": "raza_hail"
+                },
+                {
+                    "id": "c_chen_fight",
+                    "text": "It's a kill box. Punch through their weakest flank.",
+                    "next": "end_combat_flanking",
+                    "effects": {
+                        "dec": {"pirate_reputation": 2},
+                        "set": {"tactical_advantage": true}
+                    }
+                }
+            ]
+        },
+        {
+            "id": "raza_hail",
+            "speaker": "pirate_captain_raza",
+            "text": "UES Meridian. Captain Raza, Crimson Cutthroats. Before you do something stupid — I know what you're chasing. The Prometheus. So am I. Difference is, I know what it's carrying. So let's deal: fuel, data, or blood. Your pick.",
+            "choices": [
+                {
+                    "id": "c_pay_tribute",
+                    "text": "Name your price in fuel. We'll pay.",
+                    "next": "raza_paid",
+                    "effects": {
+                        "dec": {"fuel": 5},
+                        "inc": {"pirate_reputation": 2}
+                    }
+                },
+                {
+                    "id": "c_bluff_raza",
+                    "text": "[Deception] We're not Meridian. We're the advance scout for a Federation battle group. They'll be here in six minutes.",
+                    "skill_check": {"type": "deception", "difficulty": 16},
+                    "next": "bluff_result",
+                    "effects": {
+                        "inc": {"lie_stress": 1}
+                    }
+                },
+                {
+                    "id": "c_negotiate_alliance",
+                    "text": "[Diplomacy] You want the Prometheus data. We want to know what happened to the crew. We can help each other.",
+                    "skill_check": {"type": "diplomacy", "difficulty": 15},
+                    "next": "alliance_pitch",
+                    "effects": {
+                        "inc": {"diplomatic_path": 1}
+                    }
+                },
+                {
+                    "id": "c_what_carrying",
+                    "text": "What do you mean, what it's carrying? Talk.",
+                    "next": "raza_intel"
+                }
+            ]
+        },
+        {
+            "id": "raza_intel",
+            "speaker": "pirate_captain_raza",
+            "text": "Gate-key technology. The Prometheus was testing a device that opens gates without fixed infrastructure. Build your own road anywhere in the galaxy. Worth more than every ship in my fleet combined. And one more thing — steer clear of the Broken Worlds. Something's spreading out there. Ate two of my scout ships whole. No wreckage. No distress calls. Just gone.",
+            "choices": [
+                {
+                    "id": "c_intel_deal",
+                    "text": "Good intel. Let's make a deal — we share what we find on Prometheus, you share what you know about the Broken Worlds.",
+                    "skill_check": {"type": "diplomacy", "difficulty": 14},
+                    "next": "alliance_pitch",
+                    "effects": {
+                        "inc": {"intel": 2, "conspiracy_awareness": 1}
+                    }
+                },
+                {
+                    "id": "c_intel_fight",
+                    "text": "Thanks for the tip. Torres — now.",
+                    "next": "end_combat_surprise",
+                    "effects": {
+                        "set": {"first_strike": true},
+                        "dec": {"pirate_reputation": 4}
+                    }
+                },
+                {
+                    "id": "c_intel_pay",
+                    "text": "Useful. Here's your fuel. Stay out of our way.",
+                    "next": "raza_paid",
+                    "effects": {
+                        "dec": {"fuel": 5},
+                        "inc": {"pirate_reputation": 1, "intel": 1}
+                    }
+                }
+            ]
+        },
+        {
+            "id": "bluff_result",
+            "speaker": "pirate_captain_raza",
+            "text": "A battle group? Out here? [Long pause. He checks something off-screen.] ...You're bluffing. But you've got nerve. I respect nerve. Tell you what — you earned a conversation instead of a broadside. What do you actually want?",
+            "choices": [
+                {
+                    "id": "c_bluff_to_deal",
+                    "text": "Information exchange. What do you know about the Prometheus?",
+                    "next": "raza_intel"
+                },
+                {
+                    "id": "c_bluff_to_fight",
+                    "text": "I want you to move aside. Last chance.",
+                    "next": "end_combat_direct",
+                    "effects": {
+                        "dec": {"pirate_reputation": 2}
+                    }
+                }
+            ]
+        },
+        {
+            "id": "alliance_pitch",
+            "speaker": "pirate_captain_raza",
+            "text": "An alliance. With the Federation. My crew would mutiny if they heard me say yes. But these aren't normal times. The Broken Worlds have everyone spooked. Fine — temporary truce. We pool resources for the Prometheus run. But I pick the entry point, and my people get first crack at the cargo holds.",
+            "choices": [
+                {
+                    "id": "c_accept_terms",
+                    "text": "Agreed. But any double-cross and we space your crew. Clear?",
+                    "next": "end_alliance",
+                    "effects": {
+                        "set": {"pirate_alliance": true},
+                        "inc": {"pirate_reputation": 3}
+                    }
+                },
+                {
+                    "id": "c_counter_terms",
+                    "text": "We pick the entry point. You get cargo access after we clear the ship. Non-negotiable.",
+                    "next": "raza_counter",
+                    "effects": {
+                        "inc": {"diplomatic_path": 1}
+                    }
+                },
+                {
+                    "id": "c_reject_alliance",
+                    "text": "On second thought — no. We work alone.",
+                    "next": "raza_rejected",
+                    "effects": {
+                        "dec": {"pirate_reputation": 1}
+                    }
+                }
+            ]
+        },
+        {
+            "id": "raza_counter",
+            "speaker": "pirate_captain_raza",
+            "text": "[Leans back, chewing it over.] You drive a hard bargain for someone surrounded by my guns. But fine. Your entry point, our cargo access. We ride together on this one. Don't make me regret it.",
+            "effects": {
+                "set": {"pirate_alliance": true, "alliance_terms": "player_favorable"},
+                "inc": {"pirate_reputation": 2}
+            },
+            "next": "end_alliance"
+        },
+        {
+            "id": "raza_rejected",
+            "speaker": "pirate_captain_raza",
+            "text": "Your funeral, Captain. We'll be watching. And when you come crawling out of that wreck with whatever's left of your crew, I'll be waiting to pick the bones. Move out, Cutthroats.",
+            "next": "end_standoff"
+        },
+        {
+            "id": "raza_paid",
+            "speaker": "pirate_captain_raza",
+            "text": "Smart. Fuel transferred, debts cleared. You're free to pass. Word of advice — watch the drift past the Broken Worlds. Something out there is eating ships. Not destroying them. Eating them. Good luck, Captain. You'll need it.",
+            "effects": {
+                "inc": {"intel": 1, "conspiracy_awareness": 1}
+            },
+            "next": "end_paid"
+        },
+        {
+            "id": "end_combat_direct",
+            "speaker": "first_officer_torres",
+            "text": "All batteries firing! They're scattering but regrouping near the station wreckage. We'll need to sweep through the debris on foot to clear the remaining hostiles. Boarding teams, stand by.",
+            "effects": {
+                "set_flag": "pirate_encounter",
+                "set": {"ending": "combat"}
+            },
+            "next": "END"
+        },
+        {
+            "id": "end_combat_flanking",
+            "speaker": "first_officer_torres",
+            "text": "Flanking maneuver successful — punched through their line. But their rear guard is pulling back to the station. We'll need to sweep the wreckage on foot. Hostile contacts confirmed in the debris field.",
+            "effects": {
+                "set_flag": "pirate_encounter",
+                "set": {"ending": "combat_flanking", "tactical_advantage": true}
+            },
+            "next": "END"
+        },
+        {
+            "id": "end_combat_surprise",
+            "speaker": "first_officer_torres",
+            "text": "First strike landed clean. Their flagship is venting atmosphere. Remaining ships are falling back to the station wreckage. We'll need to board and sweep — crew must clear the area on foot. Expect armed resistance.",
+            "effects": {
+                "set_flag": "pirate_encounter",
+                "set": {"ending": "combat_surprise", "first_strike": true}
+            },
+            "next": "END"
+        },
+        {
+            "id": "end_alliance",
+            "speaker": "first_officer_torres",
+            "text": "Alliance confirmed. Raza's people are sharing nav data on the station ahead. We'll sweep the wreckage together — our teams take point, his cover the flanks. I don't trust him, Captain, but extra guns won't hurt. Expect remaining pirate holdouts who didn't get the memo.",
+            "effects": {
+                "set_flag": "pirate_encounter",
+                "set": {"ending": "alliance", "pirate_alliance": true},
+                "delayed_effect": {
+                    "turns": 10,
+                    "type": "raza_loyalty_test"
+                }
+            },
+            "next": "END"
+        },
+        {
+            "id": "end_paid",
+            "speaker": "first_officer_torres",
+            "text": "Pirates are withdrawing to their hideout in the station wreckage. Fuel reserves are down but we're intact. We still need to sweep through the wreckage for Prometheus nav data Raza mentioned. Expect stragglers who didn't get the stand-down order.",
+            "effects": {
+                "set_flag": "pirate_encounter",
+                "set": {"ending": "paid"}
+            },
+            "next": "END"
+        },
+        {
+            "id": "end_standoff",
+            "speaker": "first_officer_torres",
+            "text": "They're pulling back but not leaving — holding position near the station wreckage. We'll need to search the area on foot before they change their minds. Move fast, expect hostile contacts if they decide tribute wasn't enough.",
+            "effects": {
+                "set_flag": "pirate_encounter",
+                "set": {"ending": "standoff"}
+            },
+            "next": "END"
+        }
+    ]
+}

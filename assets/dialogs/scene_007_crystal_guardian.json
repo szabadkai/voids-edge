@@ -1,0 +1,188 @@
+{
+    "id": "scene_007_crystal_guardian",
+    "act": 2,
+    "location": "crystal_fields",
+    "triggers": [
+        "system_005_complete"
+    ],
+    "npcs": [
+        "crystal_guardian",
+        "science_officer_kim",
+        "navigator_chen"
+    ],
+    "nodes": [
+        {
+            "id": "approach_guardian",
+            "speaker": "navigator_chen",
+            "text": "Captain, the crystal lattice is generating interference on all bands. Navigation's blind past fifty meters. There's something at the center of this formation — massive energy signature, non-hostile posture. For now.",
+            "next": "guardian_wakes"
+        },
+        {
+            "id": "guardian_wakes",
+            "speaker": "crystal_guardian",
+            "text": "[Crystalline facets shift and align. A deep resonance fills the chamber, vibrating in the crew's bones.] You carry... the noise of dying stars. State... your frequency. Or be... silenced.",
+            "emotional_state": {"guardian_agitation": 2},
+            "choices": [
+                {
+                    "id": "c_lore_recognize",
+                    "text": "[Lore] \"Echo-Sleeper. Keth'mori sentinel-class. You're a keeper, not a killer.\"",
+                    "skill_check": {"type": "lore", "difficulty": 16},
+                    "next": "lore_success",
+                    "next_on_fail": "lore_fail"
+                },
+                {
+                    "id": "c_diplomacy_peace",
+                    "text": "[Diplomacy] \"We come seeking knowledge, not conquest. The gate network is failing. We need answers.\"",
+                    "skill_check": {"type": "diplomacy", "difficulty": 15},
+                    "next": "diplomacy_success",
+                    "next_on_fail": "diplomacy_fail"
+                },
+                {
+                    "id": "c_void_empathy",
+                    "text": "[Void-Touched] Reach out with your mind. Let it feel the void-mark you carry.",
+                    "conditions": {"background": "void_touched"},
+                    "next": "void_empathy_path"
+                },
+                {
+                    "id": "c_attack_guardian",
+                    "text": "Weapons hot. We'll get our answers from the wreckage.",
+                    "next": "guardian_hostile",
+                    "effects": {"set_flag": "guardian_destroyed"}
+                }
+            ]
+        },
+        {
+            "id": "lore_success",
+            "speaker": "crystal_guardian",
+            "text": "[The resonance shifts to a lower, warmer harmonic.] You know... the old designations. Few organics remember. We kept... the archive. The memory of gates. Ask... your question, Rememberer.",
+            "effects": {"inc": {"kethmori_reputation": 2}},
+            "next": "guardian_intel"
+        },
+        {
+            "id": "lore_fail",
+            "speaker": "crystal_guardian",
+            "text": "Your words are... imprecise. You guess at shapes in the dark. But there is... intention. [The facets pulse uncertainly.] One chance more. Prove your purpose.",
+            "next": "second_chance"
+        },
+        {
+            "id": "diplomacy_success",
+            "speaker": "crystal_guardian",
+            "text": "Prevention... aligns with directive. The network was not built to be... a weapon. Those who seek to mend... may enter. Conditionally.",
+            "effects": {"set_flag": "guardian_peaceful"},
+            "next": "guardian_intel"
+        },
+        {
+            "id": "diplomacy_fail",
+            "speaker": "crystal_guardian",
+            "text": "Words without... resonance. Your intent is unclear. [Crystals along the walls begin to glow brighter.] We will look... deeper.",
+            "next": "psychic_probe"
+        },
+        {
+            "id": "void_empathy_path",
+            "speaker": "crystal_guardian",
+            "text": "[The guardian's entire structure rings like a bell. Every crystal in the cavern illuminates.] You carry... the wound. The place where the Song has already... bitten. We know this frequency. It is pain. It is also... proof. You have touched the Unmaking and survived. Come. We will share what we know.",
+            "effects": {"set_flag": "guardian_bonded", "inc": {"kethmori_reputation": 3}},
+            "next": "guardian_intel"
+        },
+        {
+            "id": "second_chance",
+            "speaker": "science_officer_kim",
+            "text": "Captain, I'm reading a psychic resonance field building around us. I think it wants to verify our intentions directly.",
+            "choices": [
+                {
+                    "id": "c_submit_probe",
+                    "text": "[Willpower] Open your mind. Let the guardian see the truth.",
+                    "skill_check": {"type": "willpower", "difficulty": 16},
+                    "next": "probe_success",
+                    "next_on_fail": "probe_fail"
+                },
+                {
+                    "id": "c_refuse_probe",
+                    "text": "No alien gets inside my head. Back off.",
+                    "next": "guardian_hostile"
+                }
+            ]
+        },
+        {
+            "id": "psychic_probe",
+            "speaker": "science_officer_kim",
+            "text": "It's initiating a psychic scan, Captain. Invasive but not aggressive. Your call — resist or submit.",
+            "choices": [
+                {
+                    "id": "c_endure_probe",
+                    "text": "[Willpower] Hold steady. Let it read you without flinching.",
+                    "skill_check": {"type": "willpower", "difficulty": 16},
+                    "next": "probe_success",
+                    "next_on_fail": "probe_fail"
+                },
+                {
+                    "id": "c_reject_probe",
+                    "text": "Shut it down. We find another way.",
+                    "next": "guardian_hostile"
+                }
+            ]
+        },
+        {
+            "id": "probe_success",
+            "speaker": "crystal_guardian",
+            "text": "[A long, harmonic chord resonates through the chamber.] Your mind is... clear. Purpose confirmed. The archive opens to you, Seeker.",
+            "effects": {"set_flag": "guardian_peaceful"},
+            "next": "guardian_intel"
+        },
+        {
+            "id": "probe_fail",
+            "speaker": "crystal_guardian",
+            "text": "[A discordant shriek erupts from every surface.] Fear. Deception. The noise of... broken things. You are not ready. Leave this place.",
+            "effects": {"set_flag": "guardian_rejected"},
+            "next": "end_rejected"
+        },
+        {
+            "id": "guardian_intel",
+            "speaker": "crystal_guardian",
+            "text": "The gate network... is dying. Each gate that fails accelerates the collapse of the next. The cause is the Song of Unmaking — a frequency that unravels the bonds between... points in space. It was never meant to exist. Something... or someone... composed it. And it cannot be unheard.",
+            "choices": [
+                {
+                    "id": "c_ask_origin",
+                    "text": "\"Who composed the Song? Where did it come from?\"",
+                    "next": "end_passage"
+                },
+                {
+                    "id": "c_ask_stop",
+                    "text": "\"How do we stop it?\"",
+                    "next": "end_passage"
+                }
+            ]
+        },
+        {
+            "id": "end_passage",
+            "speaker": "crystal_guardian",
+            "text": "That answer lies... deeper. Beyond us. We are only the memory. The crystal caves hold... more of us. More fragments. Go deeper, Seeker. But be warned — the corrupted constructs below no longer serve the archive. They serve... the Song now.",
+            "effects": {"set_flag": "crystal_caves_unlocked", "inc": {"intel": 1}},
+            "next": "END",
+            "end_context": {
+                "exploration": "The crystal caves run deep. The guardian's sanctum holds more answers.",
+                "combat": "Corrupted crystal constructs guard the inner chambers."
+            }
+        },
+        {
+            "id": "guardian_hostile",
+            "speaker": "crystal_guardian",
+            "text": "[Every facet on the guardian blazes white. The cavern trembles.] Unworthy. Untuned. You will not desecrate this archive.",
+            "next": "END",
+            "end_context": {
+                "exploration": "The crystal caves run deep. The guardian's sanctum holds more answers.",
+                "combat": "Corrupted crystal constructs guard the inner chambers."
+            }
+        },
+        {
+            "id": "end_rejected",
+            "speaker": "navigator_chen",
+            "text": "We're being pushed out, Captain. The crystal lattice is reconfiguring — sealing passages behind us. We can try to force our way back in, but it won't be quiet.",
+            "next": "END",
+            "end_context": {
+                "exploration": "The crystal caves run deep. The guardian's sanctum holds more answers.",
+                "combat": "Corrupted crystal constructs guard the inner chambers."
+            }
+        }
+    ]
+}
