@@ -16,7 +16,7 @@ const Inventory = {
     if (typeof CrewRoster !== 'undefined' && CrewRoster.members) {
       const taken = new Set();
       for (const m of CrewRoster.members) {
-        if (m.weaponId !== undefined && m.weaponId >= 0 && m.weaponId <= 10) {
+        if (m.weaponId !== undefined && m.weaponId >= 0 && m.weaponId <= 11) {
           this.discoveredWeapons.add(m.weaponId);
           if (m.weaponId === 0 || !taken.has(m.weaponId)) {
             this.assignments[m.id] = m.weaponId;
@@ -36,7 +36,7 @@ const Inventory = {
   },
 
   addWeapon(weaponId) {
-    if (weaponId >= 0 && weaponId <= 10) {
+    if (weaponId >= 0 && weaponId <= 11) {
       this.discoveredWeapons.add(weaponId);
     }
   },

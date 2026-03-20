@@ -269,45 +269,45 @@ class Character {
 // Legacy crew defaults for combat testing (kept for backward compat with Game.spawnCharacters)
 const CrewRosterLegacy = [
   { name: "Torres", chrIndex: 1, strength: 16, dexterity: 14, constitution: 15, intelligence: 10, wisdom: 12, charisma: 13, weaponId: 1 },
-  { name: "Kim", chrIndex: 2, strength: 8, dexterity: 16, constitution: 12, intelligence: 18, wisdom: 14, charisma: 10, weaponId: 3 },
-  { name: "Chen", chrIndex: 3, strength: 10, dexterity: 18, constitution: 14, intelligence: 14, wisdom: 16, charisma: 8, weaponId: 2 },
-  { name: "Vasquez", chrIndex: 4, strength: 8, dexterity: 12, constitution: 14, intelligence: 17, wisdom: 18, charisma: 10, weaponId: 4 },
+  { name: "Kim", chrIndex: 2, strength: 8, dexterity: 16, constitution: 12, intelligence: 18, wisdom: 14, charisma: 10, weaponId: 11 },
+  { name: "Chen", chrIndex: 3, strength: 10, dexterity: 18, constitution: 14, intelligence: 14, wisdom: 16, charisma: 8, weaponId: 11 },
+  { name: "Vasquez", chrIndex: 4, strength: 8, dexterity: 12, constitution: 14, intelligence: 17, wisdom: 18, charisma: 10, weaponId: 11 },
   { name: "Cole", chrIndex: 5, strength: 18, dexterity: 14, constitution: 17, intelligence: 8, wisdom: 10, charisma: 12, weaponId: 7 },
 ];
 
 // Faction-specific enemy templates
 const FactionEnemies = {
   [Faction.HUMAN]: [
-    { name: "Security Drone", chrIndex: 6, strength: 10, dexterity: 14, constitution: 12, intelligence: 8, wisdom: 8, charisma: 4, maxHP: 7, xpReward: 60, weaponId: 16 },
-    { name: "Patrol Bot", chrIndex: 6, strength: 14, dexterity: 10, constitution: 14, intelligence: 6, wisdom: 6, charisma: 4, maxHP: 10, xpReward: 70, weaponId: 12 },
-    { name: "Rogue Soldier", chrIndex: 1, strength: 14, dexterity: 12, constitution: 14, intelligence: 10, wisdom: 10, charisma: 8, maxHP: 12, xpReward: 80, weaponId: 11 },
-    { name: "Corrupted Officer", chrIndex: 1, strength: 16, dexterity: 12, constitution: 16, intelligence: 12, wisdom: 10, charisma: 10, maxHP: 16, xpReward: 100, weaponId: 16 },
+    { name: "Security Drone", chrIndex: 6, strength: 10, dexterity: 14, constitution: 12, intelligence: 8, wisdom: 8, charisma: 4, maxHP: 7, xpReward: 60, weaponId: 17 },
+    { name: "Patrol Bot", chrIndex: 6, strength: 14, dexterity: 10, constitution: 14, intelligence: 6, wisdom: 6, charisma: 4, maxHP: 10, xpReward: 70, weaponId: 13 },
+    { name: "Rogue Soldier", chrIndex: 1, strength: 14, dexterity: 12, constitution: 14, intelligence: 10, wisdom: 10, charisma: 8, maxHP: 12, xpReward: 80, weaponId: 12 },
+    { name: "Corrupted Officer", chrIndex: 1, strength: 16, dexterity: 12, constitution: 16, intelligence: 12, wisdom: 10, charisma: 10, maxHP: 16, xpReward: 100, weaponId: 17 },
   ],
   [Faction.KETHMORI]: [
-    { name: "Keth'mori Scout", chrIndex: 3, strength: 10, dexterity: 16, constitution: 12, intelligence: 14, wisdom: 12, charisma: 8, maxHP: 8, xpReward: 65, weaponId: 17 },
-    { name: "Psychic Warrior", chrIndex: 3, strength: 14, dexterity: 14, constitution: 14, intelligence: 16, wisdom: 14, charisma: 10, maxHP: 14, xpReward: 90, weaponId: 17 },
-    { name: "Glyph Sentinel", chrIndex: 7, strength: 16, dexterity: 8, constitution: 18, intelligence: 12, wisdom: 14, charisma: 6, maxHP: 18, xpReward: 110, weaponId: 13 },
+    { name: "Keth'mori Scout", chrIndex: 3, strength: 10, dexterity: 16, constitution: 12, intelligence: 14, wisdom: 12, charisma: 8, maxHP: 8, xpReward: 65, weaponId: 18 },
+    { name: "Psychic Warrior", chrIndex: 3, strength: 14, dexterity: 14, constitution: 14, intelligence: 16, wisdom: 14, charisma: 10, maxHP: 14, xpReward: 90, weaponId: 18 },
+    { name: "Glyph Sentinel", chrIndex: 7, strength: 16, dexterity: 8, constitution: 18, intelligence: 12, wisdom: 14, charisma: 6, maxHP: 18, xpReward: 110, weaponId: 14 },
   ],
   [Faction.FREE_COLONIES]: [
-    { name: "Pirate Raider", chrIndex: 5, strength: 14, dexterity: 14, constitution: 12, intelligence: 8, wisdom: 8, charisma: 10, maxHP: 9, xpReward: 65, weaponId: 18 },
-    { name: "Smuggler", chrIndex: 3, strength: 10, dexterity: 16, constitution: 10, intelligence: 12, wisdom: 10, charisma: 14, maxHP: 7, xpReward: 60, weaponId: 15 },
-    { name: "Corsair Captain", chrIndex: 5, strength: 16, dexterity: 14, constitution: 16, intelligence: 10, wisdom: 12, charisma: 14, maxHP: 16, xpReward: 100, weaponId: 18 },
+    { name: "Pirate Raider", chrIndex: 5, strength: 14, dexterity: 14, constitution: 12, intelligence: 8, wisdom: 8, charisma: 10, maxHP: 9, xpReward: 65, weaponId: 19 },
+    { name: "Smuggler", chrIndex: 3, strength: 10, dexterity: 16, constitution: 10, intelligence: 12, wisdom: 10, charisma: 14, maxHP: 7, xpReward: 60, weaponId: 16 },
+    { name: "Corsair Captain", chrIndex: 5, strength: 16, dexterity: 14, constitution: 16, intelligence: 10, wisdom: 12, charisma: 14, maxHP: 16, xpReward: 100, weaponId: 19 },
   ],
   [Faction.WATCHERS]: [
-    { name: "Watcher Enforcer", chrIndex: 6, strength: 14, dexterity: 14, constitution: 14, intelligence: 14, wisdom: 14, charisma: 10, maxHP: 12, xpReward: 80, weaponId: 21 },
-    { name: "Observation Drone", chrIndex: 6, strength: 8, dexterity: 16, constitution: 10, intelligence: 16, wisdom: 14, charisma: 4, maxHP: 6, xpReward: 60, weaponId: 21 },
-    { name: "Watcher Commander", chrIndex: 7, strength: 16, dexterity: 12, constitution: 16, intelligence: 18, wisdom: 16, charisma: 14, maxHP: 20, xpReward: 120, weaponId: 21 },
+    { name: "Watcher Enforcer", chrIndex: 6, strength: 14, dexterity: 14, constitution: 14, intelligence: 14, wisdom: 14, charisma: 10, maxHP: 12, xpReward: 80, weaponId: 22 },
+    { name: "Observation Drone", chrIndex: 6, strength: 8, dexterity: 16, constitution: 10, intelligence: 16, wisdom: 14, charisma: 4, maxHP: 6, xpReward: 60, weaponId: 22 },
+    { name: "Watcher Commander", chrIndex: 7, strength: 16, dexterity: 12, constitution: 16, intelligence: 18, wisdom: 16, charisma: 14, maxHP: 20, xpReward: 120, weaponId: 22 },
   ],
   [Faction.SWARM]: [
-    { name: "Swarm Drone", chrIndex: 7, strength: 10, dexterity: 16, constitution: 8, intelligence: 4, wisdom: 8, charisma: 2, maxHP: 5, xpReward: 45, weaponId: 19 },
-    { name: "Hive Warrior", chrIndex: 7, strength: 16, dexterity: 14, constitution: 16, intelligence: 6, wisdom: 10, charisma: 4, maxHP: 14, xpReward: 85, weaponId: 19 },
-    { name: "Brood Mother", chrIndex: 7, strength: 18, dexterity: 8, constitution: 20, intelligence: 8, wisdom: 12, charisma: 6, maxHP: 22, xpReward: 130, weaponId: 20 },
+    { name: "Swarm Drone", chrIndex: 7, strength: 10, dexterity: 16, constitution: 8, intelligence: 4, wisdom: 8, charisma: 2, maxHP: 5, xpReward: 45, weaponId: 20 },
+    { name: "Hive Warrior", chrIndex: 7, strength: 16, dexterity: 14, constitution: 16, intelligence: 6, wisdom: 10, charisma: 4, maxHP: 14, xpReward: 85, weaponId: 20 },
+    { name: "Brood Mother", chrIndex: 7, strength: 18, dexterity: 8, constitution: 20, intelligence: 8, wisdom: 12, charisma: 6, maxHP: 22, xpReward: 130, weaponId: 21 },
   ],
   [Faction.NEUTRAL]: [
-    { name: "Void Horror", chrIndex: 6, strength: 14, dexterity: 12, constitution: 14, intelligence: 10, wisdom: 12, charisma: 6, maxHP: 12, xpReward: 80, weaponId: 22 },
-    { name: "Temporal Echo", chrIndex: 3, strength: 12, dexterity: 18, constitution: 10, intelligence: 14, wisdom: 14, charisma: 8, maxHP: 8, xpReward: 75, weaponId: 13 },
-    { name: "Crystal Beast", chrIndex: 5, strength: 18, dexterity: 8, constitution: 18, intelligence: 4, wisdom: 10, charisma: 4, maxHP: 16, xpReward: 90, weaponId: 14 },
-    { name: "Void Entity", chrIndex: 7, strength: 16, dexterity: 14, constitution: 16, intelligence: 16, wisdom: 14, charisma: 10, maxHP: 20, xpReward: 120, weaponId: 22 },
+    { name: "Void Horror", chrIndex: 6, strength: 14, dexterity: 12, constitution: 14, intelligence: 10, wisdom: 12, charisma: 6, maxHP: 12, xpReward: 80, weaponId: 23 },
+    { name: "Temporal Echo", chrIndex: 3, strength: 12, dexterity: 18, constitution: 10, intelligence: 14, wisdom: 14, charisma: 8, maxHP: 8, xpReward: 75, weaponId: 14 },
+    { name: "Crystal Beast", chrIndex: 5, strength: 18, dexterity: 8, constitution: 18, intelligence: 4, wisdom: 10, charisma: 4, maxHP: 16, xpReward: 90, weaponId: 15 },
+    { name: "Void Entity", chrIndex: 7, strength: 16, dexterity: 14, constitution: 16, intelligence: 16, wisdom: 14, charisma: 10, maxHP: 20, xpReward: 120, weaponId: 23 },
   ],
 };
 

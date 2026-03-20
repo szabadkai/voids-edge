@@ -69,6 +69,13 @@ const Game = {
     if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') dir = Dir.UP;
 
     if (dir !== null) {
+      // Check if there's an enemy in that direction — bump to attack
+      const bumpTarget = Combat.findTargetInDirection(char, dir, this.characters);
+      if (bumpTarget && Combat.isInRange(char, bumpTarget)) {
+        this.playerAttackDirection(char, dir);
+        return;
+      }
+
       if (e.shiftKey) {
         this.playerAttackDirection(char, dir);
         return;
@@ -231,8 +238,8 @@ const Game = {
 // Default crew roster for combat testing (when no CrewRoster system is available)
 const CrewRosterDefaults = [
   { name: "Torres", chrIndex: 1, strength: 16, dexterity: 14, constitution: 15, intelligence: 10, wisdom: 12, charisma: 13, weaponId: 1 },
-  { name: "Kim", chrIndex: 2, strength: 8, dexterity: 16, constitution: 12, intelligence: 18, wisdom: 14, charisma: 10, weaponId: 3 },
-  { name: "Chen", chrIndex: 3, strength: 10, dexterity: 18, constitution: 14, intelligence: 14, wisdom: 16, charisma: 8, weaponId: 2 },
-  { name: "Vasquez", chrIndex: 4, strength: 8, dexterity: 12, constitution: 14, intelligence: 17, wisdom: 18, charisma: 10, weaponId: 4 },
+  { name: "Kim", chrIndex: 2, strength: 8, dexterity: 16, constitution: 12, intelligence: 18, wisdom: 14, charisma: 10, weaponId: 11 },
+  { name: "Chen", chrIndex: 3, strength: 10, dexterity: 18, constitution: 14, intelligence: 14, wisdom: 16, charisma: 8, weaponId: 11 },
+  { name: "Vasquez", chrIndex: 4, strength: 8, dexterity: 12, constitution: 14, intelligence: 17, wisdom: 18, charisma: 10, weaponId: 11 },
   { name: "Cole", chrIndex: 5, strength: 18, dexterity: 14, constitution: 17, intelligence: 8, wisdom: 10, charisma: 12, weaponId: 7 },
 ];

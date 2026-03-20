@@ -53,9 +53,10 @@ const EnemyAI = {
     const target = this.findBestTarget(enemy, players);
     if (!target) return { action: 'wait' };
 
-    // If adjacent, attack
+    // Attack if within weapon range
     const dist = Math.abs(target.gridX - enemy.gridX) + Math.abs(target.gridY - enemy.gridY);
-    if (dist <= 1) {
+    const range = getWeaponRange(enemy.weapon);
+    if (dist <= range) {
       const dir = this.getDirectionToTarget(enemy, target);
       return { action: 'attack', target, direction: dir };
     }

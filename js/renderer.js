@@ -137,6 +137,9 @@ const Renderer = {
     if (!char.isPlayer || char.state !== TURNSTATE.ACTIVE || char.moves <= 0) return;
 
     const ctx = this.ctx;
+    const range = getWeaponRange(char.weapon);
+
+    // Movement indicators (adjacent tiles)
     for (let dir = 0; dir < 4; dir++) {
       const nx = char.gridX + DIR_DX[dir];
       const ny = char.gridY + DIR_DY[dir];
@@ -152,20 +155,31 @@ const Renderer = {
         ctx.fill();
         ctx.restore();
       }
+    }
 
-      // Check for enemy in direction (attack indicator)
-      const enemy = characters.find(c =>
-        c !== char && c.alive && !c.isPlayer && c.gridX === nx && c.gridY === ny
-      );
-      if (enemy) {
-        const px = nx * DISPLAY_SIZE + DISPLAY_SIZE / 2;
-        const py = ny * DISPLAY_SIZE + DISPLAY_SIZE / 2;
+    // Attack indicators — show all enemies within weapon range
+    for (const enemy of characters) {
+      if (enemy.isPlayer || !enemy.alive) continue;
+      const dist = Math.abs(enemy.gridX - char.gridX) + Math.abs(enemy.gridY - char.gridY);
+      if (dist <= range) {
+        const px = enemy.gridX * DISPLAY_SIZE + DISPLAY_SIZE / 2;
+        const py = enemy.gridY * DISPLAY_SIZE + DISPLAY_SIZE / 2;
         ctx.save();
         ctx.globalAlpha = 0.3;
         ctx.fillStyle = '#f87171';
         ctx.beginPath();
         ctx.arc(px, py, 14, 0, Math.PI * 2);
         ctx.fill();
+        // Crosshair for ranged targets (not adjacent)
+        if (dist > 1) {
+          ctx.globalAlpha = 0.5;
+          ctx.strokeStyle = '#f87171';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(px - 8, py); ctx.lineTo(px + 8, py);
+          ctx.moveTo(px, py - 8); ctx.lineTo(px, py + 8);
+          ctx.stroke();
+        }
         ctx.restore();
       }
     }

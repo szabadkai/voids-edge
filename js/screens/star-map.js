@@ -13,6 +13,10 @@ const StarMap = {
   // Stars background
   stars: [],
 
+  // Ship sprite
+  shipImage: null,
+  shipLoaded: false,
+
   initState() {
     // Called on New Game — set up initial progression
     this.unlocked = new Set(['system_001']);
@@ -23,6 +27,13 @@ const StarMap = {
   },
 
   enter(payload) {
+    // Load ship sprite once
+    if (!this.shipImage) {
+      this.shipImage = new Image();
+      this.shipImage.onload = () => { this.shipLoaded = true; };
+      this.shipImage.src = 'assets/ship.png';
+    }
+
     // Generate background stars once
     if (this.stars.length === 0) {
       this.stars = [];
@@ -308,27 +319,21 @@ const StarMap = {
     ctx.save();
     ctx.globalAlpha = pulse;
 
-    // Ship triangle (pointing right)
-    ctx.fillStyle = '#facc15';
-    ctx.beginPath();
-    ctx.moveTo(x + 10, y + bob);
-    ctx.lineTo(x - 5, y - 6 + bob);
-    ctx.lineTo(x - 5, y + 6 + bob);
-    ctx.closePath();
-    ctx.fill();
-
-    // Engine glow
-    ctx.fillStyle = '#fb923c';
-    ctx.beginPath();
-    ctx.arc(x - 6, y + bob, 2, 0, Math.PI * 2);
-    ctx.fill();
-
-    // "YOU ARE HERE" label
-    ctx.globalAlpha = 0.8;
-    ctx.font = 'bold 8px monospace';
-    ctx.fillStyle = '#facc15';
-    ctx.textAlign = 'center';
-    ctx.fillText('YOU ARE HERE', sys.sx, sys.sy + 34);
+    if (this.shipLoaded && this.shipImage) {
+      // Draw ship sprite (32x32 source, rendered at 36x36 for starmap visibility)
+      const size = 36;
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(this.shipImage, x - size / 2, y - size / 2 + bob, size, size);
+    } else {
+      // Fallback triangle while image loads
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath();
+      ctx.moveTo(x + 10, y + bob);
+      ctx.lineTo(x - 5, y - 6 + bob);
+      ctx.lineTo(x - 5, y + 6 + bob);
+      ctx.closePath();
+      ctx.fill();
+    }
 
     ctx.restore();
   },

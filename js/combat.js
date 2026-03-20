@@ -138,12 +138,17 @@ const Combat = {
     return dist <= range;
   },
 
-  // Find target at adjacent position in given direction
+  // Find target in given direction, scanning up to weapon range
   findTargetInDirection(attacker, dir, characters) {
-    const tx = attacker.gridX + DIR_DX[dir];
-    const ty = attacker.gridY + DIR_DY[dir];
-    return characters.find(c =>
-      c !== attacker && c.alive && c.gridX === tx && c.gridY === ty && c.isPlayer !== attacker.isPlayer
-    );
+    const range = getWeaponRange(attacker.weapon);
+    for (let step = 1; step <= range; step++) {
+      const tx = attacker.gridX + DIR_DX[dir] * step;
+      const ty = attacker.gridY + DIR_DY[dir] * step;
+      const target = characters.find(c =>
+        c !== attacker && c.alive && c.gridX === tx && c.gridY === ty && c.isPlayer !== attacker.isPlayer
+      );
+      if (target) return target;
+    }
+    return null;
   }
 };
